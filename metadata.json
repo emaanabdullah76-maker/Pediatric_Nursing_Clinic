@@ -1,0 +1,6 @@
+{
+  "name": "Pediatric Nursing Clinic",
+  "description": "University of Raparin College of Nursing — 7-step pediatric clinical intake, history taking, immunization checklist, and developmental assessment tool.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

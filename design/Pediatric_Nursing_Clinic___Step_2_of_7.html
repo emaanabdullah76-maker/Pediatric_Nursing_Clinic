@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pediatric Nursing Clinic — Step 2 of 7</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fa4f5bf9ecb394e6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006A5B',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6F4F1',
+        'on-primary-soft': '#006A5B',
+        'background': '#F4F7F9',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#64748B',
+        'surface-input': '#F8FAFC',
+        'border': '#E2E8F0',
+        'required': '#CD3A3A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Quicksand"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- 1. Sticky Top Header & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-border px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm" data-i18n="clinicTitle">Pediatric Nursing Clinic</h1>
+          <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm" data-i18n="universitySubtitle">University of Raparin • College of Nursing</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <!-- Compact EN | کوردی Pill Toggle -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-surface-input border border-border" role="group" aria-label="Language toggle">
+            <button id="lang-en-btn" type="button" data-lang="en" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+            <button id="lang-ku-btn" type="button" data-lang="ku" class="px-2.5 py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">کوردی</span>
+            </button>
+          </div>
+
+          <!-- New Patient Pill Button -->
+          <button id="new-patient-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft hover:bg-primary/15 transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="newPatient">New Patient</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar (28% fill) -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md" data-i18n="stepTitle">Step 2 of 7 • CC, HOPI &amp; Medications</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">28%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-input border border-border overflow-hidden" role="progressbar" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100" aria-label="Step 2 of 7">
+          <div class="h-full w-[28%] rounded-full bg-primary transition duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 2. Card 1: Chief Complaint (CC) & Duration -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-md" aria-labelledby="card-cc-heading">
+        <header class="flex items-start gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">clinical_notes</span>
+          </span>
+          <div class="flex flex-col">
+            <h2 id="card-cc-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md" data-i18n="cardCcTitle">Chief Complaint (CC) &amp; Duration</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm" data-i18n="cardCcSub">Use patient&#39;s own words (avoid medical terms)</p>
+          </div>
+        </header>
+
+        <!-- Quick Tap Chips -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm" data-i18n="quickTapLabel">Quick Tap Glossary (Optional)</span>
+          <div id="cc-chips" class="flex flex-wrap gap-1.5" role="group" aria-label="Chief complaint quick tap chips">
+            <button type="button" data-cc="Difficulty of breathing" aria-pressed="true" class="cc-chip px-3 py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change ease-state-change">Difficulty of breathing</button>
+            <button type="button" data-cc="Cough" aria-pressed="true" class="cc-chip px-3 py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change ease-state-change">Cough</button>
+            <button type="button" data-cc="Fever" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Fever</button>
+            <button type="button" data-cc="Vomiting" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Vomiting</button>
+            <button type="button" data-cc="Diarrhea" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Diarrhea</button>
+            <button type="button" data-cc="Convulsion" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Convulsion</button>
+            <button type="button" data-cc="Swelling" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Swelling</button>
+            <button type="button" data-cc="Jaundice" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Jaundice</button>
+            <button type="button" data-cc="Loss of appetite" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Loss of appetite</button>
+            <button type="button" data-cc="Abdominal pain" aria-pressed="false" class="cc-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change ease-state-change">Abdominal pain</button>
+          </div>
+        </div>
+
+        <!-- Chief Complaint & Duration Textarea -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md" data-i18n="ccTextareaLabel">Chief Complaint &amp; Duration <span class="text-required">*</span></span>
+          <textarea id="cc-textarea" rows="3" placeholder="Describe main complaint and duration in patient&#39;s own words..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">Severe coughing and difficulty of breathing for 2 weeks before admission</textarea>
+        </label>
+      </section>
+
+      <!-- 3. Card 2: History of Presenting Illness (HOPI) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg" aria-labelledby="card-hopi-heading">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history_edu</span>
+          </span>
+          <div>
+            <h2 id="card-hopi-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md" data-i18n="cardHopiTitle">History of Presenting Illness (HOPI)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm" data-i18n="cardHopiSub">Guided symptom timeline &amp; system review</p>
+          </div>
+        </header>
+
+        <!-- Guided Fields: Onset & Duration -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md items-start">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Onset</span>
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border" role="radiogroup" aria-label="Onset type">
+                <button type="button" data-onset="Sudden" aria-pressed="false" class="onset-pill py-1.5 rounded-full font-label text-label-sm text-on-surface-muted transition duration-state-change ease-state-change">Sudden</button>
+                <button type="button" data-onset="Gradual" aria-pressed="true" class="onset-pill py-1.5 rounded-full font-label text-label-sm bg-primary-soft border border-primary text-on-primary-soft transition duration-state-change ease-state-change">Gradual</button>
+              </div>
+              <input id="hopi-onset-when" type="text" value="2 weeks ago" placeholder="When it started" aria-label="When it started" class="w-full px-3 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Duration</span>
+              <input id="hopi-duration" type="text" value="14 days" placeholder="e.g., 2 weeks" class="w-full px-3 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Severity & Course -->
+          <div class="grid grid-cols-2 gap-gutter-md items-start">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Severity</span>
+              <div class="grid grid-cols-3 gap-1" role="radiogroup" aria-label="Symptom severity">
+                <button type="button" data-severity="Mild" aria-pressed="false" class="severity-pill py-1.5 px-1 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change ease-state-change">Mild</button>
+                <button type="button" data-severity="Moderate" aria-pressed="false" class="severity-pill py-1.5 px-1 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change ease-state-change">Mod.</button>
+                <button type="button" data-severity="Severe" aria-pressed="true" class="severity-pill py-1.5 px-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change ease-state-change">Severe</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Course</span>
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border" role="radiogroup" aria-label="Symptom course">
+                <button type="button" data-course="Intermittent" aria-pressed="false" class="course-pill py-1.5 px-1 rounded-full font-label text-label-sm text-on-surface-muted transition duration-state-change ease-state-change">Intermit.</button>
+                <button type="button" data-course="Continuous" aria-pressed="true" class="course-pill py-1.5 px-1 rounded-full font-label text-label-sm bg-primary-soft border border-primary text-on-primary-soft transition duration-state-change ease-state-change">Contin.</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Precipitating / Aggravating & Relieving Factors -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Aggravating Factors</span>
+              <input id="hopi-aggravating" type="text" value="Cold air, lying flat" placeholder="What worsens it?" class="w-full px-3 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Relieving Factors</span>
+              <input id="hopi-relieving" type="text" value="Upright position, O2" placeholder="What eases it?" class="w-full px-3 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+        </div>
+
+        <!-- Associated System Symptoms (7 Collapsible Pill Groups) -->
+        <div class="flex flex-col gap-gutter-sm pt-1 border-t border-border">
+          <div class="flex items-center justify-between pt-2">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Associated System Symptoms</span>
+            <span class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Tap to add bullet</span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <!-- 1. General -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2" open>
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>General</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="Low-grade fever" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Low-grade fever</button>
+                <button type="button" data-symptom="Poor feeding" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Poor feeding</button>
+                <button type="button" data-symptom="Fatigue" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Fatigue</button>
+                <button type="button" data-symptom="Weight loss" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Weight loss</button>
+              </div>
+            </details>
+
+            <!-- 2. GIT -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2">
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>GIT</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="Vomiting" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Vomiting</button>
+                <button type="button" data-symptom="Diarrhea" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Diarrhea</button>
+                <button type="button" data-symptom="Abdominal pain" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Abdominal pain</button>
+                <button type="button" data-symptom="GIT normal" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ GIT normal</button>
+              </div>
+            </details>
+
+            <!-- 3. Cardio-Pulmonary -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2" open>
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>Cardio-Pulmonary</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="Oral cyanosis" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Oral cyanosis</button>
+                <button type="button" data-symptom="Wheezing" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Wheezing</button>
+                <button type="button" data-symptom="Chest retractions" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Chest retractions</button>
+                <button type="button" data-symptom="Tachypnea" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Tachypnea</button>
+              </div>
+            </details>
+
+            <!-- 4. CNS -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2">
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>CNS</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="Irritability" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Irritability</button>
+                <button type="button" data-symptom="Lethargy" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Lethargy</button>
+                <button type="button" data-symptom="Convulsion" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Convulsion</button>
+                <button type="button" data-symptom="CNS normal" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ CNS normal</button>
+              </div>
+            </details>
+
+            <!-- 5. Genito-Urinary -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2">
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>Genito-Urinary</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="GU system normal" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ GU system normal</button>
+                <button type="button" data-symptom="Dysuria" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Dysuria</button>
+                <button type="button" data-symptom="Decreased urine output" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Decreased urine output</button>
+              </div>
+            </details>
+
+            <!-- 6. Musculo-Skeletal -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2">
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>Musculo-Skeletal</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="Joint swelling" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Joint swelling</button>
+                <button type="button" data-symptom="Limb pain" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Limb pain</button>
+                <button type="button" data-symptom="MSK system normal" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ MSK system normal</button>
+              </div>
+            </details>
+
+            <!-- 7. Skin -->
+            <details class="rounded-md bg-surface-input border border-border px-3 py-2">
+              <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                <span>Skin</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <button type="button" data-symptom="Pallor" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Pallor</button>
+                <button type="button" data-symptom="Rash" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Rash</button>
+                <button type="button" data-symptom="Jaundice" class="symptom-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-state-change">+ Jaundice</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Hospital Course, Story & Outcome -->
+        <div class="flex flex-col gap-gutter-md pt-2 border-t border-border">
+          <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Hospital Course, Story &amp; Outcome</h3>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Investigations &amp; Outcome</span>
+            <textarea id="hopi-investigations" rows="2" placeholder="Enter labs, imaging, vital response, and hospital course outcome..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+          </label>
+
+          <!-- Bulleted Findings List -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bulleted Findings List</span>
+            <div id="findings-list" class="flex flex-col gap-gutter-xs">
+              <div class="finding-row flex items-center gap-gutter-xs">
+                <span class="text-primary font-bold" aria-hidden="true">•</span>
+                <input type="text" value="Oral cyanosis" class="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <button type="button" aria-label="Remove finding" class="remove-finding-btn text-on-surface-muted hover:text-required p-1">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div class="finding-row flex items-center gap-gutter-xs">
+                <span class="text-primary font-bold" aria-hidden="true">•</span>
+                <input type="text" value="GU system normal" class="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <button type="button" aria-label="Remove finding" class="remove-finding-btn text-on-surface-muted hover:text-required p-1">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
+            <button id="add-finding-btn" type="button" class="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add Bullet</span>
+            </button>
+          </div>
+
+          <!-- HOPI Story / Clinical Narrative (Manual Student Entry) -->
+          <div class="p-gutter-md rounded-md bg-primary-soft border border-primary flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-primary-soft" data-design-text-token="label-md">HOPI Story / Clinical Narrative</span>
+            <textarea id="hopi-story-narrative" rows="6" placeholder="Write the full History of Presenting Illness story in your own words..." aria-label="HOPI Story / Clinical Narrative" class="w-full px-3 py-2 rounded-md bg-surface border border-primary/25 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Card 3: Medications (from hospital sheet) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-md" aria-labelledby="card-meds-heading">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medication</span>
+            </span>
+            <div>
+              <h2 id="card-meds-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Medications</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">From hospital medication sheet</p>
+            </div>
+          </div>
+        </header>
+
+        <div id="medications-list" class="flex flex-col gap-gutter-md">
+          <!-- Medication Sub-card 1 -->
+          <div class="med-card p-gutter-md rounded-md bg-surface-input border border-border flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Medication #1</span>
+              <button type="button" aria-label="Remove medication 1" class="remove-med-btn text-on-surface-muted hover:text-required p-0.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <input type="text" value="Ceftriaxone" placeholder="Medication Name" aria-label="Medication Name" class="w-full px-3 py-2 rounded-md bg-surface border border-border font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <input type="text" value="500 mg" placeholder="Dose" aria-label="Dose" class="min-w-0 px-3 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" value="BID (q12h)" placeholder="Frequency" aria-label="Frequency" class="min-w-0 px-3 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Route</span>
+              <div class="route-group flex flex-wrap gap-1.5">
+                <button type="button" data-route="IV" aria-pressed="true" class="route-pill px-2.5 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">IV</button>
+                <button type="button" data-route="Oral" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Oral</button>
+                <button type="button" data-route="Nebulizer" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Nebulizer</button>
+                <button type="button" data-route="IM" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">IM</button>
+                <button type="button" data-route="SC" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">SC</button>
+                <button type="button" data-route="Other" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Other</button>
+              </div>
+              <input type="text" placeholder="Specify custom route..." class="custom-route-input hidden mt-1 w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Medication Sub-card 2 -->
+          <div class="med-card p-gutter-md rounded-md bg-surface-input border border-border flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Medication #2</span>
+              <button type="button" aria-label="Remove medication 2" class="remove-med-btn text-on-surface-muted hover:text-required p-0.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <input type="text" value="Salbutamol" placeholder="Medication Name" aria-label="Medication Name" class="w-full px-3 py-2 rounded-md bg-surface border border-border font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <input type="text" value="2.5 mg" placeholder="Dose" aria-label="Dose" class="min-w-0 px-3 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" value="q6h PRN" placeholder="Frequency" aria-label="Frequency" class="min-w-0 px-3 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Route</span>
+              <div class="route-group flex flex-wrap gap-1.5">
+                <button type="button" data-route="IV" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">IV</button>
+                <button type="button" data-route="Oral" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Oral</button>
+                <button type="button" data-route="Nebulizer" aria-pressed="true" class="route-pill px-2.5 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Nebulizer</button>
+                <button type="button" data-route="IM" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">IM</button>
+                <button type="button" data-route="SC" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">SC</button>
+                <button type="button" data-route="Other" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Other</button>
+              </div>
+              <input type="text" placeholder="Specify custom route..." class="custom-route-input hidden mt-1 w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <button id="add-med-btn" type="button" class="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Add Medication</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- 5. Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-30 bg-surface/90 backdrop-blur-md border-t border-border px-page-margin py-gutter-md grid grid-cols-3 gap-gutter-sm">
+      <button id="back-btn" type="button" class="col-span-1 inline-flex items-center justify-center px-gutter-md py-3.5 rounded-full bg-surface-input border border-border text-on-surface hover:border-primary transition duration-state-change ease-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">← Back</span>
+      </button>
+
+      <button id="save-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Save &amp; Next →</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Quick Tap CC Chips
+      const ccTextarea = document.getElementById('cc-textarea');
+      document.querySelectorAll('.cc-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!pressed));
+          if (!pressed) {
+            chip.classList.remove('bg-surface-input', 'border-border', 'text-on-surface');
+            chip.classList.add('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+            const val = ccTextarea.value.trim();
+            const term = chip.dataset.cc;
+            if (!val.toLowerCase().includes(term.toLowerCase())) {
+              ccTextarea.value = val ? `${val}, ${term.toLowerCase()}` : term;
+            }
+          } else {
+            chip.classList.add('bg-surface-input', 'border-border', 'text-on-surface');
+            chip.classList.remove('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          }
+        });
+      });
+
+      // Pill toggle helper
+      function bindPillGroup(selector, activeClasses, inactiveClasses) {
+        const items = document.querySelectorAll(selector);
+        items.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            items.forEach((other) => {
+              other.setAttribute('aria-pressed', 'false');
+              activeClasses.forEach((c) => other.classList.remove(c));
+              inactiveClasses.forEach((c) => other.classList.add(c));
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            inactiveClasses.forEach((c) => btn.classList.remove(c));
+            activeClasses.forEach((c) => btn.classList.add(c));
+          });
+        });
+      }
+
+      bindPillGroup('.onset-pill', ['bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft'], ['text-on-surface-muted']);
+      bindPillGroup('.severity-pill', ['bg-primary-soft', 'border-primary', 'text-on-primary-soft'], ['bg-surface-input', 'border-border', 'text-on-surface']);
+      bindPillGroup('.course-pill', ['bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft'], ['text-on-surface-muted']);
+
+      // Associated System Symptoms -> adds bullet to Findings List
+      const findingsList = document.getElementById('findings-list');
+      function addFindingBullet(text) {
+        const row = document.createElement('div');
+        row.className = 'finding-row flex items-center gap-gutter-xs';
+        row.innerHTML = `
+          <span class="text-primary font-bold" aria-hidden="true">•</span>
+          <input type="text" value="${text}" placeholder="System finding..." class="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <button type="button" aria-label="Remove finding" class="remove-finding-btn text-on-surface-muted hover:text-required p-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        `;
+        findingsList.appendChild(row);
+        return row;
+      }
+
+      document.querySelectorAll('.symptom-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addFindingBullet(btn.dataset.symptom);
+        });
+      });
+
+      document.getElementById('add-finding-btn').addEventListener('click', () => {
+        const row = addFindingBullet('');
+        row.querySelector('input').focus();
+      });
+
+      findingsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.remove-finding-btn');
+        if (btn) btn.closest('.finding-row').remove();
+      });
+
+      // Medications repeatable sub-cards & route pills
+      const medsList = document.getElementById('medications-list');
+      medsList.addEventListener('click', (e) => {
+        const removeBtn = e.target.closest('.remove-med-btn');
+        if (removeBtn) {
+          if (medsList.querySelectorAll('.med-card').length > 1) {
+            removeBtn.closest('.med-card').remove();
+          }
+          return;
+        }
+        const routeBtn = e.target.closest('.route-pill');
+        if (routeBtn) {
+          const group = routeBtn.closest('.route-group');
+          const medCard = routeBtn.closest('.med-card');
+          group.querySelectorAll('.route-pill').forEach((p) => {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+            p.classList.add('bg-surface', 'border-border', 'text-on-surface');
+          });
+          routeBtn.setAttribute('aria-pressed', 'true');
+          routeBtn.classList.remove('bg-surface', 'border-border', 'text-on-surface');
+          routeBtn.classList.add('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          const customInput = medCard.querySelector('.custom-route-input');
+          if (routeBtn.dataset.route === 'Other') {
+            customInput.classList.remove('hidden');
+            customInput.focus();
+          } else {
+            customInput.classList.add('hidden');
+          }
+        }
+      });
+
+      document.getElementById('add-med-btn').addEventListener('click', () => {
+        const idx = medsList.querySelectorAll('.med-card').length + 1;
+        const card = document.createElement('div');
+        card.className = 'med-card p-gutter-md rounded-md bg-surface-input border border-border flex flex-col gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Medication #${idx}</span>
+            <button type="button" aria-label="Remove medication ${idx}" class="remove-med-btn text-on-surface-muted hover:text-required p-0.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <input type="text" placeholder="Medication Name" aria-label="Medication Name" class="w-full px-3 py-2 rounded-md bg-surface border border-border font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <input type="text" placeholder="Dose" aria-label="Dose" class="min-w-0 px-3 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <input type="text" placeholder="Frequency" aria-label="Frequency" class="min-w-0 px-3 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Route</span>
+            <div class="route-group flex flex-wrap gap-1.5">
+              <button type="button" data-route="IV" aria-pressed="true" class="route-pill px-2.5 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">IV</button>
+              <button type="button" data-route="Oral" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Oral</button>
+              <button type="button" data-route="Nebulizer" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Nebulizer</button>
+              <button type="button" data-route="IM" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">IM</button>
+              <button type="button" data-route="SC" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">SC</button>
+              <button type="button" data-route="Other" aria-pressed="false" class="route-pill px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm transition duration-state-change">Other</button>
+            </div>
+            <input type="text" placeholder="Specify custom route..." class="custom-route-input hidden mt-1 w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        `;
+        medsList.appendChild(card);
+      });
+
+      // Language toggle EN | کوردی
+      const enBtn = document.getElementById('lang-en-btn');
+      const kuBtn = document.getElementById('lang-ku-btn');
+      enBtn.addEventListener('click', () => {
+        document.documentElement.dir = 'ltr';
+        enBtn.classList.add('bg-primary', 'text-on-primary');
+        enBtn.classList.remove('text-on-surface-muted');
+        kuBtn.classList.remove('bg-primary', 'text-on-primary');
+        kuBtn.classList.add('text-on-surface-muted');
+      });
+      kuBtn.addEventListener('click', () => {
+        document.documentElement.dir = 'rtl';
+        kuBtn.classList.add('bg-primary', 'text-on-primary');
+        kuBtn.classList.remove('text-on-surface-muted');
+        enBtn.classList.remove('bg-primary', 'text-on-primary');
+        enBtn.classList.add('text-on-surface-muted');
+      });
+    })();
+  </script>
+
+
+</body></html>

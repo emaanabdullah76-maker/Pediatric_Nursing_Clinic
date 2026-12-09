@@ -1,0 +1,637 @@
+import React, { useRef, useState } from 'react';
+import { AssessmentData, Language } from '../types/assessment';
+import { VACCINE_SCHEDULE_GROUPS } from '../data/clinicalConstants';
+import { toPng } from 'html-to-image';
+import { jsPDF } from 'jspdf';
+
+interface SummaryProps {
+  data: AssessmentData;
+  lang: Language;
+  onEditStep: (step: number) => void;
+  onStartNewPatient: () => void;
+  onCloseSummary: () => void;
+}
+
+const TOTAL_VACCINES = VACCINE_SCHEDULE_GROUPS.reduce(
+  (acc, g) => acc + g.vaccines.length,
+  0
+);
+
+const PDF_TEXT = {
+  en: {
+    university: 'University of Raparin • College of Nursing',
+    title: 'Pediatric Nursing Clinic — Clinical Assessment Sheet',
+    date: 'Date',
+    time: 'Time',
+    patient: 'Patient',
+    edit: 'Edit',
+    sec1: '01. Personal History & Group Info',
+    sec2: '02. Chief Complaint (CC), HOPI & Medications',
+    sec3: '03. Prenatal, Natal & Post-natal History',
+    sec4: '04. Past Medical, Surgical & Feeding History',
+    sec5: '05. Immunization History',
+    sec6: '06. Developmental History',
+    sec7: '07. Family History & Social History',
+    studentGroup: 'Student Group Names:',
+    patientNameAge: 'Patient Name & Age:',
+    sexBlood: 'Sex & Blood Group:',
+    residence: 'Home & Residence:',
+    sourceReliability: 'Source & Reliability:',
+    parents: 'Parents:',
+    personalParagraph: 'Personal History Paragraph:',
+    cc: 'Chief Complaint (CC):',
+    onsetDuration: 'Onset & Duration:',
+    severityCourse: 'Severity & Course:',
+    systemFindings: 'Bulleted System Findings:',
+    hopiNarrative: 'HOPI Story / Narrative:',
+    medicationsSheet: 'Medications Sheet:',
+    noneRecorded: 'None recorded',
+    obstetric: 'Obstetric History:',
+    maternalDiseases: 'Maternal Diseases:',
+    deliveryDetails: 'Delivery Details:',
+    gestationalMeasurements: 'Gestational Age & Measurements:',
+    postnatalDischarge: 'Post-natal Adaptation & Discharge:',
+    birthSummary: 'Birth History Summary:',
+    pmhSimilar: 'PMH Similar Conditions:',
+    chronicDiseases: 'Chronic Diseases:',
+    feedingType: 'Feeding Type:',
+    weaningSolids: 'Weaning & Solids:',
+    iraqiAdherence: 'Iraqi Schedule Adherence:',
+    dosesCompleted: 'Doses Completed',
+    lastVaccine: 'Last Vaccine:',
+    postVaxComplications: 'Post-Vaccine Complications:',
+    socialDomain: 'Social:',
+    speechDomain: 'Speech & Language:',
+    visionDomain: 'Vision:',
+    hearingDomain: 'Hearing:',
+    devNotes: 'Developmental Notes:',
+    familyHealthOrder: 'Family Health & Order:',
+    consanguinityInherited: 'Consanguinity & Inherited Diseases:',
+    homeEnv: 'Home Environment:',
+    smokingHabits: 'Smoking & Habits:',
+    signatureBlockTitle: 'Pediatric Nursing Clinic — Student Signature Block',
+    signatureBlockSub: 'Certified Clinical Student Group Evaluation',
+    assessmentDate: 'Assessment Date:',
+    studentMembers: 'Student Members:',
+    supervisorSign: 'Clinical Supervisor Sign-off',
+    footer1: 'Adult Clinic Digital Assessment System — Built for University of Raparin, College of Nursing',
+    footer2: 'Developed by AB EMAAN • Software Engineering Student, College of Engineering',
+    footer3: '"Built with faith, crafted with precision, in service of healing."',
+    downloadPdf: 'Download A4 PDF',
+    generating: 'Generating PDF...',
+    backToForm: 'Back to Form',
+    newPatient: 'New Patient',
+  },
+  ku: {
+    university: 'زانکۆی ڕاپەڕین • کۆلێژی پەرستاری',
+    title: 'کلینیکی پەرستاری منداڵان — پەڕاوی هەڵسەنگاندنی کلینیکی',
+    date: 'بەروار',
+    time: 'کات',
+    patient: 'نەخۆش',
+    edit: 'دەستکاری',
+    sec1: '٠١. مێژووی کەسی و زانیاری گروپ',
+    sec2: '٠٢. سکاڵای سەرەکی، مێژووی نەخۆشی و دەرمان',
+    sec3: '٠٣. مێژووی پێش، کاتی و دوای لەدایکبوون',
+    sec4: '٠٤. مێژووی پزیشکی، نەشتەرگەری و خۆراک',
+    sec5: '٠٥. مێژووی کوتان',
+    sec6: '٠٦. مێژووی گەشەکردن',
+    sec7: '٠٧. مێژووی خێزان و کۆمەڵایەتی',
+    studentGroup: 'ناوی خوێندکارانی گروپ:',
+    patientNameAge: 'ناوی نەخۆش و تەمەن:',
+    sexBlood: 'ڕەگەز و گروپی خوێن:',
+    residence: 'شوێنی نیشتەجێبوون:',
+    sourceReliability: 'سەرچاوە و متمانەپێکراوی:',
+    parents: 'دایک و باوک:',
+    personalParagraph: 'پوختەی مێژووی کەسی:',
+    cc: 'سکاڵای سەرەکی (CC):',
+    onsetDuration: 'دەستپێک و ماوە:',
+    severityCourse: 'تووندی و ڕێچکە:',
+    systemFindings: 'نیشانە هاوپێچەکان:',
+    hopiNarrative: 'چیرۆک و گێڕانەوەی HOPI:',
+    medicationsSheet: 'پەڕاوی دەرمانەکان:',
+    noneRecorded: 'هیچ تۆمار نەکراوە',
+    obstetric: 'مێژووی دووگیانی (G & P):',
+    maternalDiseases: 'نەخۆشییەکانی دایک:',
+    deliveryDetails: 'وردەکاری منداڵبوون:',
+    gestationalMeasurements: 'تەمەنی دووگیانی و پێوانەکان:',
+    postnatalDischarge: 'بارودۆخی دوای لەدایکبوون و دەرچوون:',
+    birthSummary: 'پوختەی مێژووی لەدایکبوون:',
+    pmhSimilar: 'نەخۆشی هاوشێوەی ڕابردوو:',
+    chronicDiseases: 'نەخۆشییە درێژخایەنەکان:',
+    feedingType: 'جۆری خۆراکپێدان:',
+    weaningSolids: 'لەشیربڕینەوە و خواردنی ڕەق:',
+    iraqiAdherence: 'پابەندبوون بە خشتەی عێراق:',
+    dosesCompleted: 'ژەمی تەواوکراو',
+    lastVaccine: 'دواین کوتان:',
+    postVaxComplications: 'کاردانەوەکانی دوای کوتان:',
+    socialDomain: 'کۆمەڵایەتی:',
+    speechDomain: 'قسەکردن و زمان:',
+    visionDomain: 'بینین:',
+    hearingDomain: 'بیستن:',
+    devNotes: 'تێبینییەکانی گەشەکردن:',
+    familyHealthOrder: 'تەندروستی خێزان و ریزبەندی:',
+    consanguinityInherited: 'کۆنسەنگوینیتی و نەخۆشی بۆماوەیی:',
+    homeEnv: 'ژینگەی ماڵ:',
+    smokingHabits: 'جگەرەکێشان و خووەکان:',
+    signatureBlockTitle: 'کلینیکی پەرستاری منداڵان — خانەی واژۆی خوێندکاران',
+    signatureBlockSub: 'هەڵسەنگاندنی باوەڕپێکراوی گروپی پەرستاری کلینیکی',
+    assessmentDate: 'بەرواری هەڵسەنگاندن:',
+    studentMembers: 'ئەندامانی گروپ:',
+    supervisorSign: 'واژۆی سەرپەرشتیاری کلینیکی',
+    footer1: 'سیستەمی هەڵسەنگاندنی دیجیتالی کلینیکی — دروستکراوە بۆ زانکۆی ڕاپەڕین، کۆلێژی پەرستاری',
+    footer2: 'گەشەپێدراوە لەلایەن ئەی بی ایمان • قوتابی ئەندازیاری نرمامۆشک، کۆلێژی ئەندازیاری',
+    footer3: '"بە باوەڕەوە دروستکراوە، بە وردی ڕێکخراوە، لە خزمەت چاکبوونەوەدا."',
+    downloadPdf: 'دابەزاندنی PDFی A4',
+    generating: 'دروستکردنی PDF...',
+    backToForm: 'گەڕانەوە بۆ فۆڕم',
+    newPatient: 'نەخۆشی نوێ',
+  },
+};
+
+export function AssessmentSummaryView({
+  data,
+  lang,
+  onEditStep,
+  onStartNewPatient,
+  onCloseSummary,
+}: SummaryProps) {
+  const [exporting, setExporting] = useState(false);
+  const reportRef = useRef<HTMLDivElement>(null);
+  const t = PDF_TEXT[lang];
+
+  const handleExportPdf = async () => {
+    if (!reportRef.current) return;
+    try {
+      setExporting(true);
+      await document.fonts.ready;
+
+      const element = reportRef.current;
+      const sections = element.querySelectorAll('.pdf-section');
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageWidthMm = 210;
+      const pageHeightMm = 297;
+      const marginMm = 10;
+      const usableWidthMm = pageWidthMm - marginMm * 2; // 190mm
+
+      let currentYMm = marginMm;
+
+      for (let i = 0; i < sections.length; i++) {
+        const sec = sections[i] as HTMLElement;
+        const dataUrl = await toPng(sec, {
+          pixelRatio: 2,
+          backgroundColor: '#ffffff',
+          cacheBust: true,
+          skipFonts: true,
+        });
+
+        const imgProps = pdf.getImageProperties(dataUrl);
+        const imgHeightMm = (imgProps.height * usableWidthMm) / imgProps.width;
+
+        if (currentYMm + imgHeightMm > pageHeightMm - marginMm && currentYMm > marginMm) {
+          pdf.addPage();
+          currentYMm = marginMm;
+        }
+
+        pdf.addImage(
+          dataUrl,
+          'PNG',
+          marginMm,
+          currentYMm,
+          usableWidthMm,
+          imgHeightMm,
+          undefined,
+          'FAST'
+        );
+
+        currentYMm += imgHeightMm + 4;
+      }
+
+      const safeName = (data.patientName || 'patient')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_');
+      pdf.save(`PediatricClinic_${safeName}_${data.clinicalDate || 'report'}.pdf`);
+    } catch (err) {
+      console.error('PDF export failed:', err);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const activeStudents = data.students.filter((s) => s.trim());
+
+  return (
+    <div className="flex flex-col gap-gutter-lg pb-12">
+      {/* Action Header Banner */}
+      <section className="no-print bg-primary-soft border border-primary rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-gutter-sm min-w-0">
+          <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shrink-0">
+            <span className="material-symbols-outlined material-symbols-filled text-[22px]" aria-hidden="true">
+              task_alt
+            </span>
+          </span>
+          <div className="min-w-0">
+            <h2 className="font-headline text-headline-md text-on-primary-soft truncate">
+              {lang === 'ku' ? 'هەڵسەنگاندنی کلینیکی تەواو بوو' : 'Clinical Assessment Complete'}
+            </h2>
+            <p className="font-body text-body-sm text-on-surface truncate">
+              {data.patientName || 'Unnamed Patient'} • {data.patientAge || '—'} yrs • {data.sex} • {data.bloodGroup}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleExportPdf}
+            disabled={exporting}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-95 disabled:opacity-50 transition"
+          >
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              picture_as_pdf
+            </span>
+            <span>{exporting ? t.generating : t.downloadPdf}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onCloseSummary}
+            className="px-4 py-2.5 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary transition"
+          >
+            {t.backToForm}
+          </button>
+          <button
+            type="button"
+            onClick={onStartNewPatient}
+            className="px-4 py-2.5 rounded-full bg-surface border border-primary/30 text-primary font-label text-label-sm hover:bg-primary/10 transition"
+          >
+            {t.newPatient}
+          </button>
+        </div>
+      </section>
+
+      {/* PDF Report Container with skipFonts: true to prevent CORS security errors */}
+      <div className="overflow-x-auto bg-[#F4F7F9] p-4 rounded-lg border border-border">
+        <div
+          id="pediatric-pdf-report"
+          ref={reportRef}
+          dir={lang === 'ku' ? 'rtl' : 'ltr'}
+          className={`w-[794px] mx-auto bg-white text-[#0F172A] p-7 shadow-lg flex flex-col gap-6 ${
+            lang === 'ku' ? 'rtl font-["Noto_Sans_Arabic",sans-serif]' : 'font-["Source_Sans_3",sans-serif]'
+          }`}
+          style={{ width: '794px', boxSizing: 'border-box' }}
+        >
+          {/* Top Header Banner */}
+          <div className="pdf-section h-auto flex flex-col items-center gap-2 pt-4 pb-5 px-6 border-b-2 border-[#006A5B] bg-[#E6F4F1]/30 rounded-t-lg text-center">
+            <span className="font-headline text-[13px] tracking-wider uppercase text-[#006A5B] font-bold">
+              {t.university}
+            </span>
+            <h1 className="font-headline text-[22px] font-bold text-[#0F172A]">
+              {t.title}
+            </h1>
+            <div className="flex items-center gap-4 font-mono text-[13px] text-[#64748B] pt-1">
+              <span>{t.date}: {data.clinicalDate || '—'}</span>
+              <span>•</span>
+              <span>{t.time}: {data.clinicalTime || '—'}</span>
+              <span>•</span>
+              <span>{t.patient}: {data.patientName || '—'}</span>
+            </div>
+          </div>
+
+          {/* 1. Personal History */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec1}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(1)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.studentGroup}</span>
+                <span className="font-medium">{activeStudents.join(', ') || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.patientNameAge}</span>
+                <span className="font-medium">{data.patientName || '—'} ({data.patientAge || '—'} yrs, DOB: {data.patientDob || '—'})</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.sexBlood}</span>
+                <span className="font-medium">{data.sex} • {data.bloodGroup}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.residence}</span>
+                <span className="font-medium">{data.residence || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.sourceReliability}</span>
+                <span className="font-medium">{data.infoSource} ({data.infoReliability})</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.parents}</span>
+                <span className="font-medium">
+                  Father: {data.fatherName || '—'} ({data.fatherAge || '—'}y, {data.fatherEdu || '—'}) | Mother: {data.motherName || '—'} ({data.motherAge || '—'}y, {data.motherEdu || '—'})
+                </span>
+              </div>
+            </div>
+            {data.personalHistoryParagraph && (
+              <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0]">
+                <strong className="text-[#006A5B] block text-xs mb-1">{t.personalParagraph}</strong>
+                {data.personalHistoryParagraph}
+              </div>
+            )}
+          </div>
+
+          {/* 2. Chief Complaint (CC), HOPI Story & Medications */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec2}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(2)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="flex flex-col gap-2.5 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.cc}</span>
+                <span className="font-medium text-[14px] text-[#006A5B]">{data.ccText || '—'}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#E2E8F0]">
+                <div>
+                  <span className="text-[#64748B] block text-[11px] font-semibold">{t.onsetDuration}</span>
+                  <span>{data.hopiOnsetType} ({data.hopiOnsetWhen || '—'}) • {data.hopiDuration || '—'}</span>
+                </div>
+                <div>
+                  <span className="text-[#64748B] block text-[11px] font-semibold">{t.severityCourse}</span>
+                  <span>{data.hopiSeverity} • {data.hopiCourse}</span>
+                </div>
+              </div>
+              {data.hopiFindings.length > 0 && (
+                <div className="pt-1 border-t border-[#E2E8F0]">
+                  <span className="text-[#64748B] block text-[11px] font-semibold">{t.systemFindings}</span>
+                  <ul className="list-disc list-inside text-xs mt-0.5">
+                    {data.hopiFindings.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {data.hopiNarrative && (
+                <div className="pt-1 border-t border-[#E2E8F0]">
+                  <span className="text-[#64748B] block text-[11px] font-semibold">{t.hopiNarrative}</span>
+                  <p className="text-xs text-[#0F172A] mt-0.5">{data.hopiNarrative}</p>
+                </div>
+              )}
+              <div className="pt-1 border-t border-[#E2E8F0]">
+                <span className="text-[#64748B] block text-[11px] font-semibold mb-1">{t.medicationsSheet}</span>
+                {data.medications.filter((m) => m.name.trim()).length > 0 ? (
+                  <div className="flex flex-col gap-1">
+                    {data.medications
+                      .filter((m) => m.name.trim())
+                      .map((m, idx) => (
+                        <div key={m.id} className="text-xs flex justify-between bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">
+                          <span className="font-semibold">{idx + 1}. {m.name}</span>
+                          <span className="font-mono">{m.dose || '—'} • {m.frequency || '—'} • {m.route === 'Other' ? m.customRoute || 'Other' : m.route}</span>
+                        </div>
+                      ))}
+                  </div>
+                ) : (
+                  <span className="text-xs text-[#64748B]">{t.noneRecorded}</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Prenatal, Natal & Post-natal History */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec3}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(3)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.obstetric}</span>
+                <span>Gravida: G{data.gravida || '—'} | Para: P{data.para || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.maternalDiseases}</span>
+                <span>{data.maternalDiseases.join(', ') || 'None'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.deliveryDetails}</span>
+                <span>{data.deliveryPlace}, {data.deliveryType} {data.deliveryType === 'C-Section' ? `(${data.csMode}: ${data.csIndication})` : ''}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.gestationalMeasurements}</span>
+                <span>{data.gestationalAgeCategory} ({data.gestationalWeeks || '—'} wks) | Wt: {data.birthWeight || '—'} kg, Ht: {data.birthHeight || '—'} cm</span>
+              </div>
+              <div className="col-span-2">
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.postnatalDischarge}</span>
+                <span>Cry: {data.postnatal.immediateCrying} | NICU: {data.postnatal.nicuAdmission} | Jaundice: {data.postnatal.neonatalJaundice} {data.postnatal.neonatalJaundice === 'Yes' ? `(${data.postnatal.bilirubinTsb})` : ''} | Discharge: {data.dischargeTime === 'More' ? data.dischargeMoreText : data.dischargeTime}</span>
+              </div>
+            </div>
+            {data.birthHistorySummary && (
+              <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0]">
+                <strong className="text-[#006A5B] block text-xs mb-1">{t.birthSummary}</strong>
+                {data.birthHistorySummary}
+              </div>
+            )}
+          </div>
+
+          {/* 4. Past Medical, Past Surgical & Feeding History */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec4}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(4)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.pmhSimilar}</span>
+                <span>{data.pmhSimilarConditions} {data.pmhSimilarNote ? `(${data.pmhSimilarNote})` : ''}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.chronicDiseases}</span>
+                <span>{data.chronicDiseases.join(', ') || 'None'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.feedingType}</span>
+                <span>{data.feedingType} feeding {data.feedingType !== 'Bottle' ? `(${data.breastSchedule})` : ''}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.weaningSolids}</span>
+                <span>Solids at {data.solidAgeStarted || '—'} ({data.solidFoodType || '—'}) • Weaning: {data.weaningNote || '—'}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 5. Immunization History */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec5}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(5)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="flex flex-col gap-2 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div className="flex justify-between">
+                <span><strong>{t.iraqiAdherence}</strong> {data.iraqiScheduleAdherence}</span>
+                <span className="font-mono text-xs text-[#006A5B] font-bold">
+                  {data.checkedVaccines.length} / {TOTAL_VACCINES} {t.dosesCompleted}
+                </span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.lastVaccine}</span>
+                <span>{data.lastVaccineTime || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.postVaxComplications}</span>
+                <span>{data.postVaccineComplications.join(', ') || 'None'} {data.postVaccineNote ? `— ${data.postVaccineNote}` : ''}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 6. Developmental History */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec6}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(6)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.socialDomain}</span>
+                <span>{data.devDomains.social.status} — {data.devDomains.social.note || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.speechDomain}</span>
+                <span>{data.devDomains.speech.status} — {data.devDomains.speech.note || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.visionDomain}</span>
+                <span>{data.devDomains.vision.status} — {data.devDomains.vision.note || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.hearingDomain}</span>
+                <span>{data.devDomains.hearing.status} — {data.devDomains.hearing.note || '—'}</span>
+              </div>
+              {data.developmentalNotes && (
+                <div className="col-span-2 pt-1 border-t border-[#E2E8F0]">
+                  <span className="text-[#64748B] block text-[11px] font-semibold">{t.devNotes}</span>
+                  <span>{data.developmentalNotes}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 7. Family History & Social History */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+                {t.sec7}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(7)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.familyHealthOrder}</span>
+                <span>{data.familyHealth || '—'} | Order: {data.babyOrder || '—'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.consanguinityInherited}</span>
+                <span>Consanguinity: {data.consanguinity} | Inherited: {data.inheritedDiseases.join(', ') || 'None'}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.homeEnv}</span>
+                <span>{data.residenceType} • Water: {data.waterSource || '—'} • Income: {data.familyIncome} • Ventilation: {data.ventilation}</span>
+              </div>
+              <div>
+                <span className="text-[#64748B] block text-[11px] font-semibold">{t.smokingHabits}</span>
+                <span>Smoking in Home: {data.smokingInHome} {data.smokingInHomeNote ? `(${data.smokingInHomeNote})` : ''}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Student Group Signature Block */}
+          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-t-2 border-[#006A5B] pt-4 mt-2">
+            <div className="flex justify-between items-end">
+              <div>
+                <h4 className="font-headline text-[13px] font-bold text-[#006A5B] uppercase">
+                  {t.signatureBlockTitle}
+                </h4>
+                <p className="text-xs text-[#64748B] mt-1">
+                  {t.signatureBlockSub}
+                </p>
+                <div className="mt-3 flex flex-col gap-1 text-xs">
+                  <span><strong>{t.assessmentDate}</strong> {data.clinicalDate || '—'} ({data.clinicalTime || '—'})</span>
+                  <span><strong>{t.studentMembers}</strong> {activeStudents.join(' • ') || '—'}</span>
+                </div>
+              </div>
+              <div className="text-right flex flex-col items-end">
+                <div className="w-48 h-12 border-b border-[#006A5B] mb-1"></div>
+                <span className="text-xs font-semibold text-[#006A5B]">{t.supervisorSign}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Centered Developer Footer */}
+          <div className="pdf-section h-auto flex flex-col items-center gap-2.5 py-4 px-6 text-center text-xs text-[#64748B] border-t border-[#E2E8F0] mt-2 rounded-b-lg bg-[#F4F7F9]">
+            <p className="block leading-relaxed">
+              {t.footer1}
+            </p>
+            <p className="block leading-relaxed font-bold text-[#006A5B]">
+              {t.footer2}
+            </p>
+            <p className="block leading-relaxed italic">
+              {t.footer3}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

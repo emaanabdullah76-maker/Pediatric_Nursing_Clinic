@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pediatric Nursing Clinic — Step 7 of 7</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fa4f5bf9ecb394e6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006A5B',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6F4F1',
+        'on-primary-soft': '#006A5B',
+        'background': '#F4F7F9',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#64748B',
+        'surface-input': '#F8FAFC',
+        'border': '#E2E8F0',
+        'required': '#CD3A3A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Quicksand"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- 1. Sticky Top Header & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-border px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Pediatric Nursing Clinic</h1>
+          <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">University of Raparin • College of Nursing</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <!-- Compact EN | کوردی Pill Toggle -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-surface-input border border-border" role="group" aria-label="Language toggle">
+            <button id="lang-en-btn" type="button" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition duration-state-change ease-state-change">EN</button>
+            <button id="lang-ku-btn" type="button" class="px-2.5 py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition duration-state-change ease-state-change">کوردی</button>
+          </div>
+
+          <!-- New Patient Pill Button -->
+          <button id="new-patient-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft hover:bg-primary/15 transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">New Patient</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar (100% fill) -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 7 of 7 • Family &amp; Social History</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">100%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-input border border-border overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Step 7 of 7">
+          <div class="h-full w-full rounded-full bg-primary transition duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 2. Card 1: Family History -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg" aria-labelledby="card-family-heading">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">family_restroom</span>
+          </span>
+          <div>
+            <h2 id="card-family-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Family History</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Hereditary, chronic &amp; sibling health context</p>
+          </div>
+        </header>
+
+        <!-- Health of parents, brothers & sisters -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Health of parents, brothers &amp; sisters</span>
+          <textarea rows="2" placeholder="Describe health status of parents and siblings..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Both parents and 2 older siblings (ages 10 and 7) are alive and healthy.</textarea>
+        </label>
+
+        <!-- Family history of same illness / chronic / sudden death / cancers -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface leading-snug" data-design-text-token="label-md">Family history of same illness, chronic/infectious disease, unexplained/sudden death, or cancers</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border shrink-0">
+              <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+            </div>
+          </div>
+          <input type="text" placeholder="Specify condition and affected relative if Yes..." aria-label="Family illness note" class="w-full px-3.5 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+
+        <!-- 2-column row: Order of baby in family & Age of sibling before/after -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Order of baby in family</span>
+            <input type="text" value="3rd of 3" placeholder="e.g., 2nd of 4" class="w-full px-3 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Age of sibling before/after</span>
+            <input type="text" value="7 yrs (before)" placeholder="e.g., 7 yrs" class="w-full px-3 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Consanguinity & Rh / ABO Incompatibility -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between py-1">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Consanguinity</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Rh / ABO Incompatibility</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inherited / Genetic Diseases Pills -->
+        <div class="flex flex-col gap-gutter-sm pt-2 border-t border-border">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Inherited / Genetic Diseases</span>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Inherited or genetic diseases">
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Sickle cell</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Thalassemia</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Hemophilia</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">G6PD</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">CHD</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Cystic fibrosis</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Mental retardation</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Blindness</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Visual impairment</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Cleft lip/palate</button>
+            <button type="button" aria-pressed="true" class="multi-chip px-3 py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">None</button>
+          </div>
+          <div id="family-notes-list" class="flex flex-col gap-gutter-xs empty:hidden"></div>
+          <button id="add-family-note-btn" type="button" class="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add Bullet / Note</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Card 2: Social History -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg" aria-labelledby="card-social-heading">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_health</span>
+          </span>
+          <div>
+            <h2 id="card-social-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Social History</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Home environment, income &amp; exposures</p>
+          </div>
+        </header>
+
+        <!-- Residence Type & Source of Water -->
+        <div class="grid grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Residence Type</span>
+            <div class="yn-group grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Rural" aria-pressed="false" class="yn-pill py-1.5 rounded-full text-on-surface-muted font-label text-label-sm">Rural</button>
+              <button type="button" data-val="Urban" aria-pressed="true" class="yn-pill py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Urban</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Source of Water</span>
+            <input type="text" value="Municipal tap" placeholder="Water source" class="w-full px-3 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Family Income & Ventilation -->
+        <div class="grid grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Family Income</span>
+            <div class="yn-group grid grid-cols-3 gap-1">
+              <button type="button" data-val="Low" aria-pressed="false" class="yn-pill py-1.5 px-1 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm">Low</button>
+              <button type="button" data-val="Medium" aria-pressed="true" class="yn-pill py-1.5 px-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Med.</button>
+              <button type="button" data-val="Good" aria-pressed="false" class="yn-pill py-1.5 px-1 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm">Good</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ventilation</span>
+            <div class="yn-group grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Good" aria-pressed="true" class="yn-pill py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Good</button>
+              <button type="button" data-val="Poor" aria-pressed="false" class="yn-pill py-1.5 rounded-full text-on-surface-muted font-label text-label-sm">Poor</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domestic Animals & Smoking in Home -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Domestic Animals</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+              </div>
+            </div>
+            <input type="text" placeholder="Type of animals if Yes..." aria-label="Domestic animals type" class="w-full px-3.5 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Smoking in Home</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Yes</button>
+                <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">No</button>
+              </div>
+            </div>
+            <input type="text" value="Father (smokes outdoors)" placeholder="Who smokes in home?" aria-label="Who smokes in home" class="w-full px-3.5 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Special Habits -->
+        <div class="flex flex-col gap-gutter-sm pt-2 border-t border-border">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Special Habits</span>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Special habits">
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Alcohol abuse</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Smoking</button>
+            <button type="button" aria-pressed="false" class="multi-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Drug abuse</button>
+            <button type="button" aria-pressed="true" class="multi-chip px-3 py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">None</button>
+          </div>
+          <div id="social-notes-list" class="flex flex-col gap-gutter-xs empty:hidden"></div>
+          <button id="add-social-note-btn" type="button" class="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add Extra Description / Bullet</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4. Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-30 bg-surface/90 backdrop-blur-md border-t border-border px-page-margin py-gutter-md grid grid-cols-3 gap-gutter-sm">
+      <button id="back-btn" type="button" class="col-span-1 inline-flex items-center justify-center px-gutter-md py-3.5 rounded-full bg-surface-input border border-border text-on-surface hover:border-primary transition duration-state-change ease-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">← Back</span>
+      </button>
+
+      <button id="complete-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Save &amp; Complete Assessment ✓</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Single-select yn-group pills
+      document.querySelectorAll('.yn-group').forEach((group) => {
+        const pills = group.querySelectorAll('.yn-pill');
+        pills.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pills.forEach((other) => {
+              other.setAttribute('aria-pressed', 'false');
+              other.classList.remove('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+              other.classList.add('text-on-surface-muted');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('text-on-surface-muted');
+            btn.classList.add('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+          });
+        });
+      });
+
+      // Multi-select chips
+      document.querySelectorAll('.multi-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!pressed));
+          if (!pressed) {
+            chip.classList.remove('bg-surface-input', 'border-border', 'text-on-surface');
+            chip.classList.add('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          } else {
+            chip.classList.add('bg-surface-input', 'border-border', 'text-on-surface');
+            chip.classList.remove('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          }
+        });
+      });
+
+      // Add note helpers
+      function bindAddNote(btnId, listId, placeholder) {
+        document.getElementById(btnId).addEventListener('click', () => {
+          const list = document.getElementById(listId);
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-gutter-xs';
+          row.innerHTML = `
+            <span class="text-primary font-bold" aria-hidden="true">•</span>
+            <input type="text" placeholder="${placeholder}" class="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <button type="button" aria-label="Remove note" class="text-on-surface-muted hover:text-required p-1" onclick="this.parentElement.remove()">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          `;
+          list.appendChild(row);
+          row.querySelector('input').focus();
+        });
+      }
+
+      bindAddNote('add-family-note-btn', 'family-notes-list', 'Add family history note...');
+      bindAddNote('add-social-note-btn', 'social-notes-list', 'Add social history description...');
+
+      // Language toggle
+      const enBtn = document.getElementById('lang-en-btn');
+      const kuBtn = document.getElementById('lang-ku-btn');
+      enBtn.addEventListener('click', () => {
+        document.documentElement.dir = 'ltr';
+        enBtn.classList.add('bg-primary', 'text-on-primary');
+        enBtn.classList.remove('text-on-surface-muted');
+        kuBtn.classList.remove('bg-primary', 'text-on-primary');
+        kuBtn.classList.add('text-on-surface-muted');
+      });
+      kuBtn.addEventListener('click', () => {
+        document.documentElement.dir = 'rtl';
+        kuBtn.classList.add('bg-primary', 'text-on-primary');
+        kuBtn.classList.remove('text-on-surface-muted');
+        enBtn.classList.remove('bg-primary', 'text-on-primary');
+        enBtn.classList.add('text-on-surface-muted');
+      });
+    })();
+  </script>
+
+
+</body></html>

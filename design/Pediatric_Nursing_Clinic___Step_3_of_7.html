@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pediatric Nursing Clinic — Step 3 of 7</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fa4f5bf9ecb394e6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006A5B',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#E6F4F1',
+        'on-primary-soft': '#006A5B',
+        'background': '#F4F7F9',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#64748B',
+        'surface-input': '#F8FAFC',
+        'border': '#E2E8F0',
+        'required': '#CD3A3A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Quicksand"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen max-w-md mx-auto bg-background flex flex-col">
+
+    <!-- 1. Sticky Top Header & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-border px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Pediatric Nursing Clinic</h1>
+          <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">University of Raparin • College of Nursing</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <!-- Compact EN | کوردی Pill Toggle -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-surface-input border border-border" role="group" aria-label="Language toggle">
+            <button id="lang-en-btn" type="button" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition duration-state-change ease-state-change">EN</button>
+            <button id="lang-ku-btn" type="button" class="px-2.5 py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition duration-state-change ease-state-change">کوردی</button>
+          </div>
+
+          <!-- New Patient Pill Button -->
+          <button id="new-patient-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft hover:bg-primary/15 transition duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">New Patient</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar (42% fill) -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 3 of 7 • Prenatal, Natal &amp; Post-natal</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">42%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-input border border-border overflow-hidden" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Step 3 of 7">
+          <div class="h-full w-[42%] rounded-full bg-primary transition duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 2. Card 1: Pre-natal (Ante-natal) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg" aria-labelledby="card-prenatal-heading">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pregnant_woman</span>
+          </span>
+          <div>
+            <h2 id="card-prenatal-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pre-natal (Ante-natal)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Maternal pregnancy &amp; obstetric history</p>
+          </div>
+        </header>
+
+        <!-- 2-column row: Gravida (G) & Para (P) -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Gravida (G)</span>
+            <input id="gravida-input" type="number" min="0" value="3" placeholder="G" class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Para (P)</span>
+            <input id="para-input" type="number" min="0" value="3" placeholder="P" class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Mother's Diseases in Pregnancy -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mother&#39;s Diseases in Pregnancy</span>
+          <div id="maternal-diseases" class="flex flex-wrap gap-1.5" role="group" aria-label="Mother&#39;s diseases in pregnancy">
+            <button type="button" data-disease="Diabetes" aria-pressed="false" class="disease-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change">Diabetes</button>
+            <button type="button" data-disease="Hypertension" aria-pressed="false" class="disease-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change">Hypertension</button>
+            <button type="button" data-disease="Anemia" aria-pressed="true" class="disease-chip px-3 py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Anemia</button>
+            <button type="button" data-disease="TORCH infection" aria-pressed="false" class="disease-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change">TORCH infection</button>
+            <button type="button" data-disease="Joint swelling" aria-pressed="false" class="disease-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change">Joint swelling</button>
+            <button type="button" data-disease="None" aria-pressed="false" class="disease-chip px-3 py-1.5 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary/50 transition duration-state-change">None</button>
+          </div>
+        </div>
+
+        <!-- Quick Yes/No Pills for Prenatal Exposures & Events -->
+        <div class="flex flex-col gap-gutter-sm pt-2 border-t border-border">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Prenatal Exposures &amp; History</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Drugs</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Radiation</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Smoking</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Bleeding</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Infertility</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Abortion</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Hospitalization</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-body text-body-sm text-on-surface">Vaccine (TT)</span>
+              <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Yes</button>
+                <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">No</button>
+              </div>
+            </div>
+          </div>
+
+          <textarea id="prenatal-notes" rows="2" placeholder="Prenatal notes (e.g., oral iron/folic acid supplements, tetanus toxoid doses)..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">• Mother took oral iron and folic acid for mild anemia; completed 2 TT vaccine doses.</textarea>
+
+          <button id="add-prenatal-bullet" type="button" class="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add Bullet / Note</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Card 2: Natal -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg" aria-labelledby="card-natal-heading">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">child_friendly</span>
+          </span>
+          <div>
+            <h2 id="card-natal-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Natal</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Delivery details &amp; birth measurements</p>
+          </div>
+        </header>
+
+        <!-- Place & Type of Delivery -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Place of Delivery</span>
+            <div class="yn-group grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Hospital" aria-pressed="true" class="yn-pill py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Hospital</button>
+              <button type="button" data-val="Home" aria-pressed="false" class="yn-pill py-1.5 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Home</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Type of Delivery</span>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border">
+              <button type="button" data-delivery="Vaginal" aria-pressed="false" class="delivery-pill py-1.5 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Vaginal</button>
+              <button type="button" data-delivery="C-Section" aria-pressed="true" class="delivery-pill py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">C-Section</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditional C-Section Details -->
+        <div id="cs-details" class="p-gutter-md rounded-md bg-primary-soft/60 border border-primary/30 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">C-Section Mode</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface border border-border">
+              <button type="button" data-val="Elective" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Elective</button>
+              <button type="button" data-val="Emergency" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Emergency</button>
+            </div>
+          </div>
+          <input id="cs-indication" type="text" value="Previous C-Section" placeholder="C-Section indication..." aria-label="C-Section indication" class="w-full px-3 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+
+        <!-- Duration of Labor & Instruments Used -->
+        <div class="grid grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Duration of Labor</span>
+            <div class="yn-group grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Normal" aria-pressed="true" class="yn-pill py-1.5 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Normal</button>
+              <button type="button" data-val="Prolonged" aria-pressed="false" class="yn-pill py-1.5 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Prolonged</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Instruments Used</span>
+            <div class="yn-group grid grid-cols-3 gap-1">
+              <button type="button" data-val="None" aria-pressed="true" class="yn-pill py-1.5 px-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">None</button>
+              <button type="button" data-val="Forceps" aria-pressed="false" class="yn-pill py-1.5 px-1 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Forceps</button>
+              <button type="button" data-val="Vacuum" aria-pressed="false" class="yn-pill py-1.5 px-1 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">Vacuum</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gestational Age -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Gestational Age</span>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="yn-group flex-1 grid grid-cols-3 gap-1 p-1 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Pre-term" aria-pressed="false" class="yn-pill py-1.5 px-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Pre-term</button>
+              <button type="button" data-val="Term" aria-pressed="true" class="yn-pill py-1.5 px-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm transition duration-state-change">Term</button>
+              <button type="button" data-val="Post-term" aria-pressed="false" class="yn-pill py-1.5 px-1 rounded-full text-on-surface-muted font-label text-label-sm transition duration-state-change">Post-term</button>
+            </div>
+            <div class="relative w-24 shrink-0 flex items-center">
+              <input id="ga-weeks" type="number" min="20" max="44" value="39" aria-label="Gestational weeks" class="w-full pr-9 pl-2.5 py-2 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <span class="font-body text-label-sm text-on-surface-muted absolute right-2.5 pointer-events-none">wks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-column row: Birth Weight (kg) & Birth Height (cm) -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Birth Weight (kg)</span>
+            <input id="birth-weight" type="number" step="0.1" value="3.2" placeholder="kg" class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Birth Height (cm)</span>
+            <input id="birth-height" type="number" step="0.5" value="50" placeholder="cm" class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Labor Complications -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Labor Complications</span>
+          <textarea id="labor-complications" rows="2" placeholder="Describe any delivery or maternal complications..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">None reported; smooth delivery without maternal hemorrhage or fetal distress.</textarea>
+        </label>
+      </section>
+
+      <!-- 4. Card 3: Post-natal (First 28 Days) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg" aria-labelledby="card-postnatal-heading">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">crib</span>
+          </span>
+          <div>
+            <h2 id="card-postnatal-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Post-natal (First 28 Days)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Immediate neonatal adaptation &amp; discharge</p>
+          </div>
+        </header>
+
+        <!-- Quick Yes/No Dot Toggles -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">Immediate crying</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">NICU admission</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">Urine within 24h</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">Meconium within 48h</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">Normal movement</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <!-- Neonatal Jaundice with Bilirubin input -->
+          <div class="flex flex-col gap-1.5 py-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Neonatal jaundice</span>
+              <div class="jaundice-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+                <button type="button" data-val="Yes" aria-pressed="true" class="jaundice-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">Yes</button>
+                <button type="button" data-val="No" aria-pressed="false" class="jaundice-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">No</button>
+              </div>
+            </div>
+            <div id="bilirubin-box" class="flex items-center gap-gutter-sm pl-2">
+              <span class="font-label text-label-sm text-on-surface-muted">Bilirubin (TSB):</span>
+              <input id="bilirubin-val" type="text" value="8.4 mg/dL (physiological)" placeholder="mg/dL" class="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">Cyanosis</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-sm text-on-surface">Bleeding</span>
+            <div class="yn-group inline-flex p-0.5 rounded-full bg-surface-input border border-border">
+              <button type="button" data-val="Yes" aria-pressed="false" class="yn-pill px-3 py-1 rounded-full text-on-surface-muted font-label text-label-sm">Yes</button>
+              <button type="button" data-val="No" aria-pressed="true" class="yn-pill px-3 py-1 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-label text-label-sm">No</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time of Hospital Discharge -->
+        <div class="flex flex-col gap-1.5 pt-2 border-t border-border">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Time of Hospital Discharge</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-discharge="24h" aria-pressed="false" class="discharge-pill py-2 rounded-full bg-surface-input border border-border text-on-surface font-mono text-mono-sm transition duration-state-change">24h</button>
+            <button type="button" data-discharge="48h" aria-pressed="true" class="discharge-pill py-2 rounded-full bg-primary-soft border border-primary text-on-primary-soft font-mono text-mono-sm transition duration-state-change">48h</button>
+            <button type="button" data-discharge="More" aria-pressed="false" class="discharge-pill py-2 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm transition duration-state-change">More</button>
+          </div>
+          <input id="discharge-more-input" type="text" placeholder="Specify discharge time (e.g., 5 days)..." class="hidden w-full px-3 py-2 rounded-md bg-surface-input border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+
+        <!-- Birth History Summary (Manual Student Entry) -->
+        <div class="p-gutter-md rounded-md bg-primary-soft border border-primary flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-primary-soft" data-design-text-token="label-md">Birth History Summary (Prenatal, Natal &amp; Post-natal)</span>
+          </div>
+          <textarea id="birth-summary-box" rows="5" placeholder="Write the prenatal, natal, and post-natal summary in your own words..." aria-label="Birth History Summary (Prenatal, Natal &amp; Post-natal)" class="w-full px-3 py-2 rounded-md bg-surface border border-primary/25 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+          <button id="add-birth-bullet" type="button" class="self-start inline-flex items-center gap-1 text-on-primary-soft hover:opacity-80 font-label text-label-md transition duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-md">Add Bullet</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-30 bg-surface/90 backdrop-blur-md border-t border-border px-page-margin py-gutter-md grid grid-cols-3 gap-gutter-sm">
+      <button id="back-btn" type="button" class="col-span-1 inline-flex items-center justify-center px-gutter-md py-3.5 rounded-full bg-surface-input border border-border text-on-surface hover:border-primary transition duration-state-change ease-state-change">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">← Back</span>
+      </button>
+
+      <button id="save-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Save &amp; Next →</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Multi-select maternal disease chips
+      document.querySelectorAll('.disease-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!pressed));
+          if (!pressed) {
+            chip.classList.remove('bg-surface-input', 'border-border', 'text-on-surface');
+            chip.classList.add('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          } else {
+            chip.classList.add('bg-surface-input', 'border-border', 'text-on-surface');
+            chip.classList.remove('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          }
+        });
+      });
+
+      // Generic yn-group pill toggles
+      document.querySelectorAll('.yn-group').forEach((group) => {
+        const pills = group.querySelectorAll('.yn-pill');
+        pills.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pills.forEach((other) => {
+              other.setAttribute('aria-pressed', 'false');
+              other.classList.remove('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+              other.classList.add('text-on-surface-muted');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('text-on-surface-muted');
+            btn.classList.add('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+          });
+        });
+      });
+
+      // C-Section conditional details
+      const csDetails = document.getElementById('cs-details');
+      document.querySelectorAll('.delivery-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.delivery-pill').forEach((p) => {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+            p.classList.add('text-on-surface-muted');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('text-on-surface-muted');
+          btn.classList.add('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+          csDetails.classList.toggle('hidden', btn.dataset.delivery !== 'C-Section');
+        });
+      });
+
+      // Jaundice bilirubin toggle
+      const bilirubinBox = document.getElementById('bilirubin-box');
+      document.querySelectorAll('.jaundice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.jaundice-pill').forEach((p) => {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+            p.classList.add('text-on-surface-muted');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('text-on-surface-muted');
+          btn.classList.add('bg-primary-soft', 'border', 'border-primary', 'text-on-primary-soft');
+          bilirubinBox.classList.toggle('hidden', btn.dataset.val !== 'Yes');
+        });
+      });
+
+      // Discharge time toggle
+      const dischargeMore = document.getElementById('discharge-more-input');
+      document.querySelectorAll('.discharge-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.discharge-pill').forEach((p) => {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+            p.classList.add('bg-surface-input', 'border-border', 'text-on-surface');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-surface-input', 'border-border', 'text-on-surface');
+          btn.classList.add('bg-primary-soft', 'border-primary', 'text-on-primary-soft');
+          dischargeMore.classList.toggle('hidden', btn.dataset.discharge !== 'More');
+        });
+      });
+
+      // Add Bullet buttons
+      document.getElementById('add-prenatal-bullet').addEventListener('click', () => {
+        const ta = document.getElementById('prenatal-notes');
+        ta.value = (ta.value ? ta.value + '\n• ' : '• ');
+        ta.focus();
+      });
+
+      document.getElementById('add-birth-bullet').addEventListener('click', () => {
+        const ta = document.getElementById('birth-summary-box');
+        ta.value = (ta.value ? ta.value + '\n• ' : '• ');
+        ta.focus();
+      });
+
+      // Language toggle
+      const enBtn = document.getElementById('lang-en-btn');
+      const kuBtn = document.getElementById('lang-ku-btn');
+      enBtn.addEventListener('click', () => {
+        document.documentElement.dir = 'ltr';
+        enBtn.classList.add('bg-primary', 'text-on-primary');
+        enBtn.classList.remove('text-on-surface-muted');
+        kuBtn.classList.remove('bg-primary', 'text-on-primary');
+        kuBtn.classList.add('text-on-surface-muted');
+      });
+      kuBtn.addEventListener('click', () => {
+        document.documentElement.dir = 'rtl';
+        kuBtn.classList.add('bg-primary', 'text-on-primary');
+        kuBtn.classList.remove('text-on-surface-muted');
+        enBtn.classList.remove('bg-primary', 'text-on-primary');
+        enBtn.classList.add('text-on-surface-muted');
+      });
+    })();
+  </script>
+
+
+</body></html>
