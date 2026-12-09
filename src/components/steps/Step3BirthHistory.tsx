@@ -78,7 +78,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
   };
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: Pre-natal */}
       <ClinicalCard ariaLabelledBy="card-prenatal-heading">
         <ClinicalCardHeader
@@ -88,7 +88,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
           subtitle={t.cardPrenatalSub}
         />
 
-        <div className="grid grid-cols-2 gap-gutter-md">
+        <div className="grid grid-cols-2 gap-gutter-md md:gap-4">
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">Gravida (G)</span>
             <input
@@ -212,7 +212,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
         />
 
         {/* Place & Type of Delivery */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">Place of Delivery</span>
             <SegmentedToggle<'Hospital' | 'Home'>
@@ -272,7 +272,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
         )}
 
         {/* Duration of Labor & Instruments Used */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           <div className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">
               Duration of Labor
@@ -346,7 +346,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
         </div>
 
         {/* Birth Weight & Height */}
-        <div className="grid grid-cols-2 gap-gutter-md">
+        <div className="grid grid-cols-2 gap-gutter-md md:gap-4">
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">
               Birth Weight (kg)
@@ -389,7 +389,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
       </ClinicalCard>
 
       {/* Card 3: Post-natal */}
-      <ClinicalCard ariaLabelledBy="card-postnatal-heading">
+      <ClinicalCard className="lg:col-span-2" ariaLabelledBy="card-postnatal-heading">
         <ClinicalCardHeader
           id="card-postnatal-heading"
           icon="crib"
@@ -397,7 +397,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
           subtitle={t.cardPostnatalSub}
         />
 
-        <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
           {(
             [
               { key: 'immediateCrying', label: 'Immediate crying' },

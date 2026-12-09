@@ -61,7 +61,7 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
   const hasError = (field: string) => validationErrors.includes(field);
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: Clinical Group Info */}
       <ClinicalCard ariaLabelledBy="card-group-heading">
         <ClinicalCardHeader
@@ -76,7 +76,7 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
         />
 
         {/* Date & Time */}
-        <div className="grid grid-cols-2 gap-gutter-md">
+        <div className="grid grid-cols-2 gap-gutter-md md:gap-4">
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">
               {t.dateLabel} <span className="text-required">*</span>
@@ -183,7 +183,7 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
         </label>
 
         {/* 2. Age / DOB & 3. Sex */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           <div className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">
               {t.item2Label} <span className="text-required">*</span>
@@ -314,7 +314,7 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
         </div>
 
         {/* 7. Admission Date & Time */}
-        <div className="grid grid-cols-2 gap-gutter-md">
+        <div className="grid grid-cols-2 gap-gutter-md md:gap-4">
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">{t.item7DateLabel}</span>
             <input
@@ -340,70 +340,72 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
         <div className="flex flex-col gap-gutter-md">
           <span className="font-label text-label-md text-on-surface">{t.item8Label}</span>
 
-          <div className="p-gutter-md rounded-md bg-surface-input/70 border border-border flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-primary">{t.fatherLabel}</span>
-            <div className="grid grid-cols-3 gap-gutter-sm">
-              <input
-                type="text"
-                value={data.fatherName}
-                onChange={(e) => updateField('fatherName', e.target.value)}
-                placeholder="Name"
-                aria-label="Father name"
-                className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
-              <input
-                type="number"
-                value={data.fatherAge}
-                onChange={(e) => updateField('fatherAge', e.target.value)}
-                placeholder="Age"
-                aria-label="Father age"
-                className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface tabular-nums placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
-              <input
-                type="text"
-                value={data.fatherEdu}
-                onChange={(e) => updateField('fatherEdu', e.target.value)}
-                placeholder="Education"
-                aria-label="Father education level"
-                className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-gutter-md rounded-md bg-surface-input/70 border border-border flex flex-col gap-gutter-sm">
+              <span className="font-label text-label-sm text-primary">{t.fatherLabel}</span>
+              <div className="grid grid-cols-3 gap-gutter-sm">
+                <input
+                  type="text"
+                  value={data.fatherName}
+                  onChange={(e) => updateField('fatherName', e.target.value)}
+                  placeholder="Name"
+                  aria-label="Father name"
+                  className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+                <input
+                  type="number"
+                  value={data.fatherAge}
+                  onChange={(e) => updateField('fatherAge', e.target.value)}
+                  placeholder="Age"
+                  aria-label="Father age"
+                  className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface tabular-nums placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={data.fatherEdu}
+                  onChange={(e) => updateField('fatherEdu', e.target.value)}
+                  placeholder="Education"
+                  aria-label="Father education level"
+                  className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="p-gutter-md rounded-md bg-surface-input/70 border border-border flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-primary">{t.motherLabel}</span>
-            <div className="grid grid-cols-3 gap-gutter-sm">
-              <input
-                type="text"
-                value={data.motherName}
-                onChange={(e) => updateField('motherName', e.target.value)}
-                placeholder="Name"
-                aria-label="Mother name"
-                className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
-              <input
-                type="number"
-                value={data.motherAge}
-                onChange={(e) => updateField('motherAge', e.target.value)}
-                placeholder="Age"
-                aria-label="Mother age"
-                className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface tabular-nums placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
-              <input
-                type="text"
-                value={data.motherEdu}
-                onChange={(e) => updateField('motherEdu', e.target.value)}
-                placeholder="Education"
-                aria-label="Mother education level"
-                className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-              />
+            <div className="p-gutter-md rounded-md bg-surface-input/70 border border-border flex flex-col gap-gutter-sm">
+              <span className="font-label text-label-sm text-primary">{t.motherLabel}</span>
+              <div className="grid grid-cols-3 gap-gutter-sm">
+                <input
+                  type="text"
+                  value={data.motherName}
+                  onChange={(e) => updateField('motherName', e.target.value)}
+                  placeholder="Name"
+                  aria-label="Mother name"
+                  className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+                <input
+                  type="number"
+                  value={data.motherAge}
+                  onChange={(e) => updateField('motherAge', e.target.value)}
+                  placeholder="Age"
+                  aria-label="Mother age"
+                  className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-mono text-mono-sm text-on-surface tabular-nums placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={data.motherEdu}
+                  onChange={(e) => updateField('motherEdu', e.target.value)}
+                  placeholder="Education"
+                  aria-label="Mother education level"
+                  className="col-span-1 min-w-0 px-2.5 py-2 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+              </div>
             </div>
           </div>
         </div>
       </ClinicalCard>
 
       {/* Card 3: Personal History Paragraph */}
-      <ClinicalCard highlighted ariaLabelledBy="card-summary-heading">
+      <ClinicalCard highlighted className="lg:col-span-2" ariaLabelledBy="card-summary-heading">
         <ClinicalCardHeader
           highlighted
           id="card-summary-heading"

@@ -197,4 +197,5 @@ export interface AssessmentData {
   specialHabits: string[];
   socialExtraNotes: string[];
   patientHistoryParagraph?: string;
+  aiPatientHistory?: string;
 }

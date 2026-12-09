@@ -84,7 +84,7 @@ export function Step4PmhPshFeeding({ data, onChange, lang }: StepProps) {
   };
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: Past Medical & Surgical History */}
       <ClinicalCard ariaLabelledBy="card-pmh-heading">
         <ClinicalCardHeader
@@ -252,7 +252,7 @@ export function Step4PmhPshFeeding({ data, onChange, lang }: StepProps) {
             <span className="font-label text-label-md text-on-surface">
               Circumcision (male) / Ear piercing (female)
             </span>
-            <div className="grid grid-cols-2 gap-gutter-sm">
+            <div className="grid grid-cols-2 gap-gutter-sm md:gap-4">
               <input
                 type="text"
                 value={data.circumcisionAge}
@@ -411,7 +411,7 @@ export function Step4PmhPshFeeding({ data, onChange, lang }: StepProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-gutter-sm">
+            <div className="grid grid-cols-2 gap-gutter-sm md:gap-4">
               <label className="flex flex-col gap-1">
                 <span className="font-body text-label-sm text-on-surface-muted">
                   Bottles / day
@@ -454,7 +454,7 @@ export function Step4PmhPshFeeding({ data, onChange, lang }: StepProps) {
           <span className="font-label text-label-md text-on-surface">
             Semi-solid / Solid Food
           </span>
-          <div className="grid grid-cols-2 gap-gutter-sm">
+          <div className="grid grid-cols-2 gap-gutter-sm md:gap-4">
             <input
               type="text"
               value={data.solidAgeStarted}

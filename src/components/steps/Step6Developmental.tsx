@@ -124,7 +124,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
   );
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: Social, Speech, Vision & Hearing */}
       <ClinicalCard ariaLabelledBy="card-domains-heading">
         <ClinicalCardHeader
@@ -134,7 +134,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
           subtitle={t.cardDomainsSub}
         />
 
-        <div className="flex flex-col gap-gutter-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4">
           {DOMAINS.map((domain) => {
             const val = data.devDomains[domain.key];
             return (
@@ -216,7 +216,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
         </div>
 
         {/* Gross Motor & Fine Motor */}
-        <div className="grid grid-cols-2 gap-gutter-sm pt-1">
+        <div className="grid grid-cols-2 gap-gutter-sm md:gap-4 pt-1">
           {renderMilestoneColumn('Gross Motor', currentMilestones.gross)}
           {renderMilestoneColumn('Fine Motor', currentMilestones.fine)}
         </div>

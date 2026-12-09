@@ -67,7 +67,7 @@ export function Step5Immunization({ data, onChange, lang }: StepProps) {
   };
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: General Immunization Status */}
       <ClinicalCard ariaLabelledBy="card-imm-status-heading">
         <ClinicalCardHeader

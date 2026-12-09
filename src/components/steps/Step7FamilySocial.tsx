@@ -47,7 +47,7 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
   };
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: Family History */}
       <ClinicalCard ariaLabelledBy="card-family-heading">
         <ClinicalCardHeader
@@ -98,7 +98,7 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
         </div>
 
         {/* Order of baby & Sibling age */}
-        <div className="grid grid-cols-2 gap-gutter-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-sm text-on-surface">
               Order of baby in family
@@ -190,7 +190,7 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
         />
 
         {/* Residence Type & Water Source */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           <div className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">Residence Type</span>
             <SegmentedToggle<'Rural' | 'Urban'>
@@ -218,7 +218,7 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
         </div>
 
         {/* Family Income & Ventilation */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           <div className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-on-surface">Family Income</span>
             <div className="grid grid-cols-3 gap-1" role="radiogroup" aria-label="Family income">
@@ -262,7 +262,7 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
         </div>
 
         {/* Domestic Animals & Smoking in Home */}
-        <div className="flex flex-col gap-gutter-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-label text-label-md text-on-surface">
@@ -334,30 +334,6 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
             placeholder="Add social history description..."
           />
         </div>
-      </ClinicalCard>
-
-      {/* Card 3: PATIENT HISTORY (Full A4 Page - Keyboard or Pen after printing) */}
-      <ClinicalCard highlighted ariaLabelledBy="card-patient-history-heading">
-        <ClinicalCardHeader
-          highlighted
-          id="card-patient-history-heading"
-          icon="description"
-          title={t.cardPatientHistoryTitle}
-          subtitle={t.cardPatientHistorySub}
-        />
-
-        <textarea
-          rows={18}
-          value={data.patientHistoryParagraph || ''}
-          onChange={(e) => updateField('patientHistoryParagraph', e.target.value)}
-          placeholder={
-            lang === 'ku'
-              ? 'مێژووی نەخۆش لێرەدا بنووسە (یان بە بەتاڵی جێی بهێڵە بۆ نووسین بە دەست دوای چاپکردنی PDF)...'
-              : 'Type full patient history here, or leave blank to write by pen after printing the A4 sheet...'
-          }
-          aria-label="PATIENT HISTORY"
-          className="w-full min-h-[380px] px-4 py-3 rounded-md bg-surface border border-primary/25 font-body text-body-md text-on-surface placeholder:text-[#64748B]/55 leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-150"
-        />
       </ClinicalCard>
     </div>
   );

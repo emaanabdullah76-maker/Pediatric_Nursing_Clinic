@@ -470,6 +470,8 @@ export function createSampleAssessment(): AssessmentData {
     smokingInHomeNote: 'Father (smokes outdoors)',
     specialHabits: ['None'],
     socialExtraNotes: [],
+    patientHistoryParagraph: '',
+    aiPatientHistory: '',
   };
 }
 
@@ -629,5 +631,6 @@ export function createBlankAssessment(): AssessmentData {
     specialHabits: ['None'],
     socialExtraNotes: [],
     patientHistoryParagraph: '',
+    aiPatientHistory: '',
   };
 }

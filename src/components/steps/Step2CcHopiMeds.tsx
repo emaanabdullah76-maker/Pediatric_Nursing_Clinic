@@ -135,9 +135,9 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
   const hasCcError = validationErrors.includes('ccText');
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:items-start">
       {/* Card 1: Chief Complaint (CC) & Duration */}
-      <ClinicalCard ariaLabelledBy="card-cc-heading">
+      <ClinicalCard className="lg:col-span-2" ariaLabelledBy="card-cc-heading">
         <ClinicalCardHeader
           id="card-cc-heading"
           icon="clinical_notes"
@@ -183,7 +183,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
       </ClinicalCard>
 
       {/* Card 2: History of Presenting Illness (HOPI) */}
-      <ClinicalCard ariaLabelledBy="card-hopi-heading">
+      <ClinicalCard className="lg:col-span-2" ariaLabelledBy="card-hopi-heading">
         <ClinicalCardHeader
           id="card-hopi-heading"
           icon="history_edu"
@@ -193,7 +193,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
 
         <div className="flex flex-col gap-gutter-md">
           {/* Onset & Duration */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <div className="flex flex-col gap-1.5">
               <span className="font-label text-label-md text-on-surface">Onset</span>
               <SegmentedToggle<OnsetOption>
@@ -229,7 +229,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
           </div>
 
           {/* Severity & Course */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <div className="flex flex-col gap-1.5">
               <span className="font-label text-label-md text-on-surface">Severity</span>
               <div className="grid grid-cols-3 gap-1" role="radiogroup" aria-label="Symptom severity">
@@ -273,7 +273,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
           </div>
 
           {/* Aggravating & Relieving */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-label-sm text-on-surface">
                 Aggravating Factors
@@ -311,7 +311,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
             <span className="font-body text-label-sm text-primary">Tap to add bullet</span>
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 items-start">
             {SYSTEM_SYMPTOM_GROUPS.map((grp) => {
               const customList = data.customSystemSymptoms?.[grp.id] || [];
               const allSymptoms = [...grp.symptoms, ...customList];
@@ -503,7 +503,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
       </ClinicalCard>
 
       {/* Card 3: Medications */}
-      <ClinicalCard ariaLabelledBy="card-meds-heading">
+      <ClinicalCard className="lg:col-span-2" ariaLabelledBy="card-meds-heading">
         <ClinicalCardHeader
           id="card-meds-heading"
           icon="medication"
@@ -511,7 +511,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
           subtitle={t.cardMedsSub}
         />
 
-        <div className="flex flex-col gap-gutter-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.medications.map((med, idx) => (
             <div
               key={med.id}

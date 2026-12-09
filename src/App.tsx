@@ -15,6 +15,7 @@ import { Step6Developmental } from './components/steps/Step6Developmental';
 import { Step7FamilySocial } from './components/steps/Step7FamilySocial';
 import { AssessmentSummaryView } from './components/AssessmentSummaryView';
 import { NewPatientModal } from './components/NewPatientModal';
+import { DeveloperInfoModal } from './components/DeveloperInfoModal';
 
 const STORAGE_CURRENT_KEY = 'pediatric_draft';
 const STORAGE_LANG_KEY = 'app_lang';
@@ -54,6 +55,7 @@ export default function App() {
   const [lang, setLang] = useState<Language>(() => loadInitialLang());
   const [showSummary, setShowSummary] = useState<boolean>(false);
   const [showNewPatientModal, setShowNewPatientModal] = useState<boolean>(false);
+  const [showDeveloperModal, setShowDeveloperModal] = useState<boolean>(false);
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
   const [hasStudentNameError, setHasStudentNameError] = useState<boolean>(false);
   const [saveToast, setSaveToast] = useState<string | null>(null);
@@ -162,9 +164,9 @@ export default function App() {
 
   return (
     <div className={`overflow-x-hidden w-full min-h-screen bg-background text-on-surface font-body ${lang === 'ku' ? 'rtl font-["Noto_Sans_Arabic",sans-serif]' : ''}`}>
-      <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-8 lg:px-6 lg:items-start">
-        {/* Desktop Left Navigation & Live Patient Snapshot Rail */}
-        <aside className="no-print hidden lg:flex lg:sticky lg:top-6 lg:py-6 flex-col gap-gutter-lg">
+      <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6 lg:items-start">
+        {/* Desktop & Landscape iPad Left Navigation Sidebar */}
+        <aside className="no-print hidden lg:flex lg:w-64 shrink-0 lg:sticky lg:top-6 lg:py-6 flex-col gap-gutter-lg">
           <div className="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-md">
             <div className="flex flex-col gap-0.5">
               <span className="font-headline text-headline-md text-on-surface">
@@ -225,7 +227,7 @@ export default function App() {
                   key={item.step}
                   type="button"
                   onClick={() => handleStepSelect(item.step)}
-                  className={`w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-left transition duration-150 ${
+                  className={`w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-start transition duration-150 ${
                     isActive
                       ? 'bg-primary-soft text-on-primary-soft border border-primary/40'
                       : 'text-on-surface hover:bg-surface-input border border-transparent'
@@ -251,13 +253,13 @@ export default function App() {
           </nav>
         </aside>
 
-        {/* Main Mobile-First Clinical Intake Shell */}
+        {/* Main Responsive Clinical Intake Shell */}
         <div
           id="app-shell"
-          className="min-h-screen max-w-md lg:max-w-2xl mx-auto w-full bg-background flex flex-col pb-28"
+          className="min-h-screen w-full md:max-w-3xl lg:max-w-4xl mx-auto lg:flex-1 min-w-0 bg-background flex flex-col pb-28"
         >
           {/* Sticky Header */}
-          <header className="no-print sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-border px-page-margin py-gutter-md flex flex-col gap-gutter-md lg:rounded-b-lg">
+          <header className="no-print sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-border px-4 md:px-6 py-gutter-md flex flex-col gap-gutter-md lg:rounded-b-lg">
             <div className="flex items-center justify-between gap-gutter-sm">
               <div className="flex flex-col min-w-0">
                 <h1
@@ -385,7 +387,7 @@ export default function App() {
 
           {/* Toast feedback */}
           {saveToast && (
-            <div className="no-print mx-page-margin mt-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm flex items-center justify-between shadow-sm">
+            <div className="no-print mx-4 md:mx-6 mt-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm flex items-center justify-between shadow-sm">
               <span>{saveToast}</span>
               <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                 check_circle
@@ -397,7 +399,7 @@ export default function App() {
           {validationErrors.length > 0 && (
             <div
               role="alert"
-              className="no-print mx-page-margin mt-gutter-md px-3.5 py-2.5 rounded-md bg-required/10 border border-required/40 text-required font-label text-label-sm flex items-center gap-2"
+              className="no-print mx-4 md:mx-6 mt-gutter-md px-3.5 py-2.5 rounded-md bg-required/10 border border-required/40 text-required font-label text-label-sm flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 error
@@ -409,7 +411,7 @@ export default function App() {
           )}
 
           {/* Main Scrollable Content */}
-          <main className="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+          <main className="flex-1 px-4 md:px-6 py-gutter-lg flex flex-col gap-gutter-lg">
             {showSummary ? (
               <AssessmentSummaryView
                 data={data}
@@ -417,6 +419,13 @@ export default function App() {
                 onEditStep={(step) => handleStepSelect(step)}
                 onStartNewPatient={() => setShowNewPatientModal(true)}
                 onCloseSummary={() => setShowSummary(false)}
+                onUpdateAiHistory={(history) =>
+                  setData((prev) => ({
+                    ...prev,
+                    aiPatientHistory: history,
+                    updatedAt: new Date().toISOString(),
+                  }))
+                }
               />
             ) : (
               <>
@@ -451,55 +460,79 @@ export default function App() {
                 {currentStep === 7 && (
                   <Step7FamilySocial data={data} onChange={setData} lang={lang} />
                 )}
+
+                {/* Subtle Developer Attribution Footer */}
+                <div className="no-print pt-2 pb-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center">
+                  <span className="font-body text-xs text-on-surface-muted">
+                    Developed by Ab Emaan • College of Engineering
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowDeveloperModal(true)}
+                    className="px-2.5 py-0.5 rounded-full bg-surface border border-border text-[11px] font-medium text-on-surface-muted hover:text-[#006A5B] hover:border-[#006A5B]/40 transition"
+                  >
+                    Developer Contact
+                  </button>
+                </div>
               </>
             )}
           </main>
 
-          {/* Fixed Bottom Action Bar */}
-          {!showSummary && (
-            <footer className="no-print fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] px-4 py-3 shadow-lg">
-              <div className="max-w-md lg:max-w-2xl mx-auto w-full">
-                {currentStep === 1 ? (
+        </div>
+      </div>
+
+      {/* Fixed Bottom Action Bar */}
+      {!showSummary && (
+        <footer className="no-print fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] py-3 shadow-lg">
+          <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6">
+            <div className="hidden lg:block lg:w-64 shrink-0" aria-hidden="true" />
+            <div className="w-full max-w-md md:max-w-3xl lg:max-w-4xl mx-auto lg:flex-1 px-4 md:px-6">
+              {currentStep === 1 ? (
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  disabled={anyStudentBanned}
+                  className="w-full h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-2 bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
+                >
+                  <span>{t.saveNext}</span>
+                </button>
+              ) : (
+                <div className="grid grid-cols-3 gap-3">
+                  <button
+                    type="button"
+                    onClick={handleBack}
+                    className="col-span-1 h-12 px-5 rounded-2xl inline-flex items-center justify-center bg-surface-input border border-border text-on-surface hover:border-primary transition duration-150 text-sm font-semibold whitespace-nowrap"
+                  >
+                    <span>{t.back}</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={handleNext}
-                    disabled={anyStudentBanned}
-                    className="w-full h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-2 bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
+                    className="col-span-2 h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
                   >
-                    <span>{t.saveNext}</span>
+                    <span>
+                      {currentStep === 7 ? t.saveComplete : t.saveNext}
+                    </span>
                   </button>
-                ) : (
-                  <div className="grid grid-cols-3 gap-3">
-                    <button
-                      type="button"
-                      onClick={handleBack}
-                      className="col-span-1 h-12 px-5 rounded-2xl inline-flex items-center justify-center bg-surface-input border border-border text-on-surface hover:border-primary transition duration-150 text-sm font-semibold whitespace-nowrap"
-                    >
-                      <span>{t.back}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="col-span-2 h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
-                    >
-                      <span>
-                        {currentStep === 7 ? t.saveComplete : t.saveNext}
-                      </span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </footer>
-          )}
-        </div>
-      </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </footer>
+      )}
 
       <NewPatientModal
         open={showNewPatientModal}
         lang={lang}
         onClose={() => setShowNewPatientModal(false)}
         onConfirmNewPatient={handleConfirmNewPatient}
+      />
+
+      <DeveloperInfoModal
+        open={showDeveloperModal}
+        lang={lang}
+        onClose={() => setShowDeveloperModal(false)}
       />
     </div>
   );

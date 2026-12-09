@@ -10,6 +10,7 @@ interface SummaryProps {
   onEditStep: (step: number) => void;
   onStartNewPatient: () => void;
   onCloseSummary: () => void;
+  onUpdateAiHistory: (history: string) => void;
 }
 
 const TOTAL_VACCINES = VACCINE_SCHEDULE_GROUPS.reduce(
@@ -69,19 +70,26 @@ const PDF_TEXT = {
     consanguinityInherited: 'Consanguinity & Inherited Diseases:',
     homeEnv: 'Home Environment:',
     smokingHabits: 'Smoking & Habits:',
-    patientHistoryTitle: 'PATIENT HISTORY',
     signatureBlockTitle: 'Pediatric Nursing Clinic — Student Signature Block',
     signatureBlockSub: 'Certified Clinical Student Group Evaluation',
     assessmentDate: 'Assessment Date:',
     studentMembers: 'Student Members:',
     supervisorSign: 'Clinical Supervisor Sign-off',
     footer1: 'Adult Clinic Digital Assessment System — Built for University of Raparin, College of Nursing',
-    footer2: 'Developed by AB EMAAN • Software Engineering Student, College of Engineering',
-    footer3: '"Built with faith, crafted with precision, in service of healing."',
+    footer2: 'Developed by Ab Emaan • Software Engineering Student, College of Engineering',
+    facebookLabel: 'Facebook: Ab Emaan',
+    footer3: 'Built with faith, crafted with precision, in service of healing.',
     downloadPdf: 'Download A4 PDF',
     generating: 'Generating PDF...',
     backToForm: 'Back to Form',
     newPatient: 'New Patient',
+    generateAiHistory: '✨ Generate AI Patient History',
+    generatingAiHistory: 'Writing Clinical History...',
+    clinicalHistorySummary: 'Clinical History Summary',
+    aiBoxTitle: 'AI Clinical History Narrative',
+    aiBoxHint: 'Generates a natural, unique clinical write-up from your entered form data. Editable before PDF export.',
+    aiClear: 'Clear',
+    aiError: 'Could not generate clinical history right now. Please try again.',
   },
   ku: {
     university: 'زانکۆی ڕاپەڕین • کۆلێژی پەرستاری',
@@ -134,19 +142,26 @@ const PDF_TEXT = {
     consanguinityInherited: 'کۆنسەنگوینیتی و نەخۆشی بۆماوەیی:',
     homeEnv: 'ژینگەی ماڵ:',
     smokingHabits: 'جگەرەکێشان و خووەکان:',
-    patientHistoryTitle: 'مێژووی نەخۆش',
     signatureBlockTitle: 'کلینیکی پەرستاری منداڵان — خانەی واژۆی خوێندکاران',
     signatureBlockSub: 'هەڵسەنگاندنی باوەڕپێکراوی گروپی پەرستاری کلینیکی',
     assessmentDate: 'بەرواری هەڵسەنگاندن:',
     studentMembers: 'ئەندامانی گروپ:',
     supervisorSign: 'واژۆی سەرپەرشتیاری کلینیکی',
     footer1: 'سیستەمی هەڵسەنگاندنی دیجیتالی کلینیکی — دروستکراوە بۆ زانکۆی ڕاپەڕین، کۆلێژی پەرستاری',
-    footer2: 'گەشەپێدراوە لەلایەن ئەی بی ایمان • قوتابی ئەندازیاری نرمامۆشک، کۆلێژی ئەندازیاری',
-    footer3: '"بە باوەڕەوە دروستکراوە، بە وردی ڕێکخراوە، لە خزمەت چاکبوونەوەدا."',
+    footer2: 'گەشەپێدراوە لەلایەن Ab Emaan • قوتابی ئەندازیاری نرمامۆشک، کۆلێژی ئەندازیاری',
+    facebookLabel: 'Facebook: Ab Emaan',
+    footer3: 'بە باوەڕەوە دروستکراوە، بە وردی ڕێکخراوە، لە خزمەت چاکبوونەوەدا.',
     downloadPdf: 'دابەزاندنی PDFی A4',
     generating: 'دروستکردنی PDF...',
     backToForm: 'گەڕانەوە بۆ فۆڕم',
     newPatient: 'نەخۆشی نوێ',
+    generateAiHistory: '✨ دروستکردنی مێژووی نەخۆش بە AI',
+    generatingAiHistory: 'دروستکردنی مێژووی کلینیکی...',
+    clinicalHistorySummary: 'پوختەی مێژووی کلینیکی نەخۆش',
+    aiBoxTitle: 'گێڕانەوەی مێژووی نەخۆش بە AI',
+    aiBoxHint: 'مێژوویەکی کلینیکی سروشتی و جیاواز لە زانیارییە تۆمارکراوەکان دروست دەکات. دەتوانیت دەستکاری بکەیت پێش دابەزاندنی PDF.',
+    aiClear: 'سڕینەوە',
+    aiError: 'نەتوانرا مێژووی کلینیکی دروست بکرێت. تکایە دووبارە هەوڵبدەرەوە.',
   },
 };
 
@@ -156,10 +171,41 @@ export function AssessmentSummaryView({
   onEditStep,
   onStartNewPatient,
   onCloseSummary,
+  onUpdateAiHistory,
 }: SummaryProps) {
   const [exporting, setExporting] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
   const reportRef = useRef<HTMLDivElement>(null);
   const t = PDF_TEXT[lang];
+
+  const handleGenerateAiHistory = async () => {
+    try {
+      setAiLoading(true);
+      setAiError(null);
+      const response = await fetch('/api/generate-history', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data, lang }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const payload = (await response.json()) as { history?: string };
+      if (typeof payload.history === 'string' && payload.history.trim()) {
+        onUpdateAiHistory(payload.history.trim());
+      } else {
+        throw new Error('Empty history returned');
+      }
+    } catch (err) {
+      console.error('AI patient history generation failed:', err);
+      setAiError(t.aiError);
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   const handleExportPdf = async () => {
     if (!reportRef.current) return;
@@ -310,6 +356,88 @@ export function AssessmentSummaryView({
         </div>
       </section>
 
+      {/* AI Patient History Generator Control + Editable Screen Box */}
+      <section
+        dir={lang === 'ku' ? 'rtl' : 'ltr'}
+        className="no-print bg-white border border-[#CBD5E1] rounded-lg p-gutter-lg shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col gap-3"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-headline text-title-sm text-[#0F172A]">
+              {t.aiBoxTitle}
+            </h3>
+            <p className="font-body text-body-sm text-[#64748B]">
+              {t.aiBoxHint}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleGenerateAiHistory}
+            disabled={aiLoading}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#E6F4F1] text-[#006A5B] border border-[#006A5B]/30 font-label text-label-sm font-semibold hover:bg-[#006A5B] hover:text-white disabled:opacity-60 transition duration-150 shrink-0 whitespace-nowrap"
+          >
+            {aiLoading && (
+              <svg
+                className="w-4 h-4 animate-spin shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+                <path
+                  className="opacity-85"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"
+                />
+              </svg>
+            )}
+            <span>{aiLoading ? t.generatingAiHistory : t.generateAiHistory}</span>
+          </button>
+        </div>
+
+        {aiError && (
+          <div
+            role="alert"
+            className="px-3 py-2 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
+          >
+            {aiError}
+          </div>
+        )}
+
+        {data.aiPatientHistory !== undefined && data.aiPatientHistory.trim().length > 0 && (
+          <div className="flex flex-col gap-1.5 pt-1 border-t border-[#E2E8F0]">
+            <div className="flex items-center justify-between">
+              <span className="font-label text-label-sm text-[#006A5B]">
+                {t.clinicalHistorySummary}
+              </span>
+              <button
+                type="button"
+                onClick={() => onUpdateAiHistory('')}
+                className="text-xs text-[#64748B] hover:text-red-600 underline"
+              >
+                {t.aiClear}
+              </button>
+            </div>
+            <textarea
+              dir={lang === 'ku' ? 'rtl' : 'ltr'}
+              rows={7}
+              value={data.aiPatientHistory}
+              onChange={(e) => onUpdateAiHistory(e.target.value)}
+              aria-label={t.clinicalHistorySummary}
+              className="w-full px-3.5 py-2.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] font-body text-body-md text-[#0F172A] leading-[1.7] whitespace-pre-wrap break-words focus:bg-white focus:border-[#006A5B] focus:ring-1 focus:ring-[#006A5B] focus:outline-none transition duration-150"
+            />
+          </div>
+        )}
+      </section>
+
       {/* PDF Report Container with skipFonts: true to prevent CORS security errors */}
       <div className="overflow-x-auto bg-[#F4F7F9] p-4 rounded-lg border border-border">
         <div
@@ -337,6 +465,26 @@ export function AssessmentSummaryView({
               <span>{t.patient}: {data.patientName || '—'}</span>
             </div>
           </div>
+
+          {/* Clinical History Summary Card (Top of Page 1, hidden if empty) */}
+          {data.aiPatientHistory && data.aiPatientHistory.trim().length > 0 && (
+            <div
+              dir={lang === 'ku' ? 'rtl' : 'ltr'}
+              className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]"
+            >
+              <div className="flex items-center justify-between gap-4 mb-2">
+                <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+                  {t.clinicalHistorySummary}
+                </h3>
+              </div>
+              <div
+                dir={lang === 'ku' ? 'rtl' : 'ltr'}
+                className="bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0] text-[13px] text-[#0F172A] whitespace-pre-wrap break-words leading-[1.7] h-auto overflow-visible"
+              >
+                {data.aiPatientHistory}
+              </div>
+            </div>
+          )}
 
           {/* 1. Personal History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
@@ -637,31 +785,6 @@ export function AssessmentSummaryView({
             </div>
           </div>
 
-          {/* Dedicated ~1 A4 Page: PATIENT HISTORY (Typed or Handwritten after printing) */}
-          <div className="pdf-section pdf-page-break h-auto pt-2 pb-3 whitespace-normal break-words overflow-visible">
-            <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
-                {t.patientHistoryTitle}
-              </h3>
-              <button
-                type="button"
-                onClick={() => onEditStep(7)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
-              >
-                {t.edit}
-              </button>
-            </div>
-            <div
-              className="w-full min-h-[960px] px-4 pt-1 pb-4 rounded-lg border border-[#CBD5E1] bg-white text-[13px] text-[#0F172A] leading-[32px] whitespace-pre-wrap break-words"
-              style={{
-                backgroundImage:
-                  'repeating-linear-gradient(to bottom, transparent, transparent 31px, #E2E8F0 31px, #E2E8F0 32px)',
-              }}
-            >
-              {data.patientHistoryParagraph || ''}
-            </div>
-          </div>
-
           {/* Student Group Signature Block */}
           <div className="pdf-section h-auto pt-4 pb-4 leading-normal whitespace-normal break-words border-t-2 border-[#006A5B] mt-3 px-2">
             <div className="flex justify-between items-end gap-4">
@@ -685,13 +808,21 @@ export function AssessmentSummaryView({
           </div>
 
           {/* Centered Developer Footer */}
-          <div className="pdf-section h-auto flex flex-col items-center justify-center gap-2 py-4 px-6 text-center text-xs text-[#64748B] border-t border-[#E2E8F0] mt-3 rounded-b-lg bg-[#F4F7F9] whitespace-normal break-words leading-normal">
+          <div className="pdf-section h-auto flex flex-col items-center justify-center gap-1.5 py-4 px-6 text-center text-xs text-[#64748B] border-t border-[#E2E8F0] mt-3 rounded-b-lg bg-[#F4F7F9] whitespace-normal break-words leading-normal">
             <p className="w-full">
               {t.footer1}
             </p>
             <p className="w-full font-bold text-[#006A5B]">
               {t.footer2}
             </p>
+            <a
+              href="https://www.facebook.com/share/153thXjanYV/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full block text-center whitespace-nowrap leading-normal text-[#006A5B] hover:underline font-medium"
+            >
+              {t.facebookLabel}
+            </a>
             <p className="w-full italic">
               {t.footer3}
             </p>
