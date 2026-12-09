@@ -513,6 +513,7 @@ export function createBlankAssessment(): AssessmentData {
     hopiRelieving: '',
     hopiInvestigations: '',
     hopiFindings: [],
+    customSystemSymptoms: {},
     hopiNarrative: '',
     medications: [
       {
@@ -627,5 +628,6 @@ export function createBlankAssessment(): AssessmentData {
     smokingInHomeNote: '',
     specialHabits: ['None'],
     socialExtraNotes: [],
+    patientHistoryParagraph: '',
   };
 }

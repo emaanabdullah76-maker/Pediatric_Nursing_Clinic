@@ -335,6 +335,30 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
           />
         </div>
       </ClinicalCard>
+
+      {/* Card 3: PATIENT HISTORY (Full A4 Page - Keyboard or Pen after printing) */}
+      <ClinicalCard highlighted ariaLabelledBy="card-patient-history-heading">
+        <ClinicalCardHeader
+          highlighted
+          id="card-patient-history-heading"
+          icon="description"
+          title={t.cardPatientHistoryTitle}
+          subtitle={t.cardPatientHistorySub}
+        />
+
+        <textarea
+          rows={18}
+          value={data.patientHistoryParagraph || ''}
+          onChange={(e) => updateField('patientHistoryParagraph', e.target.value)}
+          placeholder={
+            lang === 'ku'
+              ? 'مێژووی نەخۆش لێرەدا بنووسە (یان بە بەتاڵی جێی بهێڵە بۆ نووسین بە دەست دوای چاپکردنی PDF)...'
+              : 'Type full patient history here, or leave blank to write by pen after printing the A4 sheet...'
+          }
+          aria-label="PATIENT HISTORY"
+          className="w-full min-h-[380px] px-4 py-3 rounded-md bg-surface border border-primary/25 font-body text-body-md text-on-surface placeholder:text-[#64748B]/55 leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-150"
+        />
+      </ClinicalCard>
     </div>
   );
 }

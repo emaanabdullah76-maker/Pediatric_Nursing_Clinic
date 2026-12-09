@@ -150,6 +150,8 @@ export const UI_TEXT: Record<
     cardFamilySub: string;
     cardSocialTitle: string;
     cardSocialSub: string;
+    cardPatientHistoryTitle: string;
+    cardPatientHistorySub: string;
   }
 > = {
   en: {
@@ -217,6 +219,8 @@ export const UI_TEXT: Record<
     cardFamilySub: 'Hereditary, chronic & sibling health context',
     cardSocialTitle: 'Social History',
     cardSocialSub: 'Home environment, income & exposures',
+    cardPatientHistoryTitle: 'PATIENT HISTORY',
+    cardPatientHistorySub: 'Optional: type below or leave blank to write by pen after printing (1 A4 page)',
   },
   ku: {
     clinicTitle: 'کلینیکی پەرستاری منداڵان',
@@ -283,5 +287,7 @@ export const UI_TEXT: Record<
     cardFamilySub: 'نەخۆشییە بۆماوەیی و درێژخایەنەکان و تەندروستی خوشک و برا',
     cardSocialTitle: 'مێژووی کۆمەڵایەتی',
     cardSocialSub: 'ژینگەی ماڵ، داهات و بەرکەوتنەکان',
+    cardPatientHistoryTitle: 'مێژووی نەخۆش',
+    cardPatientHistorySub: 'ئارەزوومەندانە: لێرەدا بینووسە یان بە بەتاڵی جێی بهێڵە بۆ نووسین بە قەڵەم دوای چاپکردن (١ لاپەڕەی A4)',
   },
 };

@@ -85,6 +85,7 @@ export interface AssessmentData {
   hopiRelieving: string;
   hopiInvestigations: string;
   hopiFindings: string[];
+  customSystemSymptoms?: Record<string, string[]>;
   hopiNarrative: string;
   medications: MedicationEntry[];
 
@@ -195,4 +196,5 @@ export interface AssessmentData {
   smokingInHomeNote: string;
   specialHabits: string[];
   socialExtraNotes: string[];
+  patientHistoryParagraph?: string;
 }

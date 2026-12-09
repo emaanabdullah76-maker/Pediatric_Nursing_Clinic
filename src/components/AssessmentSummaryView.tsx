@@ -69,6 +69,7 @@ const PDF_TEXT = {
     consanguinityInherited: 'Consanguinity & Inherited Diseases:',
     homeEnv: 'Home Environment:',
     smokingHabits: 'Smoking & Habits:',
+    patientHistoryTitle: 'PATIENT HISTORY',
     signatureBlockTitle: 'Pediatric Nursing Clinic — Student Signature Block',
     signatureBlockSub: 'Certified Clinical Student Group Evaluation',
     assessmentDate: 'Assessment Date:',
@@ -133,6 +134,7 @@ const PDF_TEXT = {
     consanguinityInherited: 'کۆنسەنگوینیتی و نەخۆشی بۆماوەیی:',
     homeEnv: 'ژینگەی ماڵ:',
     smokingHabits: 'جگەرەکێشان و خووەکان:',
+    patientHistoryTitle: 'مێژووی نەخۆش',
     signatureBlockTitle: 'کلینیکی پەرستاری منداڵان — خانەی واژۆی خوێندکاران',
     signatureBlockSub: 'هەڵسەنگاندنی باوەڕپێکراوی گروپی پەرستاری کلینیکی',
     assessmentDate: 'بەرواری هەڵسەنگاندن:',
@@ -173,6 +175,7 @@ export function AssessmentSummaryView({
       const pageHeightMm = 297;
       const marginMm = 10;
       const usableWidthMm = pageWidthMm - marginMm * 2; // 190mm
+      const usableHeightMm = pageHeightMm - marginMm * 2; // 277mm
 
       let currentYMm = marginMm;
 
@@ -190,23 +193,59 @@ export function AssessmentSummaryView({
         const imgProps = pdf.getImageProperties(dataUrl);
         const imgHeightMm = (imgProps.height * usableWidthMm) / imgProps.width;
 
-        if (currentYMm + imgHeightMm > pageHeightMm - marginMm && currentYMm > marginMm) {
+        if (sec.classList.contains('pdf-page-break') && currentYMm > marginMm) {
+          pdf.addPage();
+          currentYMm = marginMm;
+        } else if (currentYMm + imgHeightMm > pageHeightMm - marginMm && currentYMm > marginMm) {
           pdf.addPage();
           currentYMm = marginMm;
         }
 
-        pdf.addImage(
-          dataUrl,
-          'PNG',
-          marginMm,
-          currentYMm,
-          usableWidthMm,
-          imgHeightMm,
-          undefined,
-          'FAST'
-        );
+        if (imgHeightMm <= usableHeightMm) {
+          pdf.addImage(
+            dataUrl,
+            'PNG',
+            marginMm,
+            currentYMm,
+            usableWidthMm,
+            imgHeightMm,
+            undefined,
+            'FAST'
+          );
+          currentYMm += imgHeightMm + 4;
+        } else {
+          // Slice taller sections cleanly across multiple A4 pages
+          const img = new Image();
+          img.src = dataUrl;
+          await new Promise<void>((resolve) => {
+            img.onload = () => resolve();
+          });
+          const pxPerMm = img.width / usableWidthMm;
+          const sliceHeightPx = Math.floor(usableHeightMm * pxPerMm);
+          let offsetY = 0;
 
-        currentYMm += imgHeightMm + 4;
+          while (offsetY < img.height) {
+            const chunkPx = Math.min(sliceHeightPx, img.height - offsetY);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = chunkPx;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, offsetY, img.width, chunkPx, 0, 0, img.width, chunkPx);
+              const sliceUrl = canvas.toDataURL('image/png');
+              const sliceMm = chunkPx / pxPerMm;
+              if (offsetY > 0) {
+                pdf.addPage();
+                currentYMm = marginMm;
+              }
+              pdf.addImage(sliceUrl, 'PNG', marginMm, currentYMm, usableWidthMm, sliceMm, undefined, 'FAST');
+              currentYMm += sliceMm + 4;
+            }
+            offsetY += chunkPx;
+          }
+        }
       }
 
       const safeName = (data.patientName || 'patient')
@@ -595,6 +634,31 @@ export function AssessmentSummaryView({
                 <span className="text-[#64748B] block text-[11px] font-semibold">{t.smokingHabits}</span>
                 <span>Smoking in Home: {data.smokingInHome} {data.smokingInHomeNote ? `(${data.smokingInHomeNote})` : ''}</span>
               </div>
+            </div>
+          </div>
+
+          {/* Dedicated ~1 A4 Page: PATIENT HISTORY (Typed or Handwritten after printing) */}
+          <div className="pdf-section pdf-page-break h-auto pt-2 pb-3 whitespace-normal break-words overflow-visible">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+                {t.patientHistoryTitle}
+              </h3>
+              <button
+                type="button"
+                onClick={() => onEditStep(7)}
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+              >
+                {t.edit}
+              </button>
+            </div>
+            <div
+              className="w-full min-h-[960px] px-4 pt-1 pb-4 rounded-lg border border-[#CBD5E1] bg-white text-[13px] text-[#0F172A] leading-[32px] whitespace-pre-wrap break-words"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(to bottom, transparent, transparent 31px, #E2E8F0 31px, #E2E8F0 32px)',
+              }}
+            >
+              {data.patientHistoryParagraph || ''}
             </div>
           </div>
 

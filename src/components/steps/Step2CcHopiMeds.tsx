@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AssessmentData,
   CourseOption,
@@ -28,9 +28,34 @@ const ROUTES: RouteOption[] = ['IV', 'Oral', 'Nebulizer', 'IM', 'SC', 'Other'];
 
 export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }: StepProps) {
   const t = UI_TEXT[lang];
+  const [addingGroupId, setAddingGroupId] = useState<string | null>(null);
+  const [extraInputs, setExtraInputs] = useState<Record<string, string>>({});
 
   const updateField = <K extends keyof AssessmentData>(key: K, val: AssessmentData[K]) => {
     onChange((prev) => ({ ...prev, [key]: val, updatedAt: new Date().toISOString() }));
+  };
+
+  const handleAddCustomSymptom = (groupId: string) => {
+    const raw = (extraInputs[groupId] || '').trim();
+    if (!raw) return;
+    onChange((prev) => {
+      const existingGroup = prev.customSystemSymptoms?.[groupId] || [];
+      const nextGroup = existingGroup.includes(raw) ? existingGroup : [...existingGroup, raw];
+      const nextFindings = prev.hopiFindings.includes(raw)
+        ? prev.hopiFindings
+        : [...prev.hopiFindings, raw];
+      return {
+        ...prev,
+        customSystemSymptoms: {
+          ...(prev.customSystemSymptoms || {}),
+          [groupId]: nextGroup,
+        },
+        hopiFindings: nextFindings,
+        updatedAt: new Date().toISOString(),
+      };
+    });
+    setExtraInputs((prev) => ({ ...prev, [groupId]: '' }));
+    setAddingGroupId(null);
   };
 
   const toggleCcChip = (term: string) => {
@@ -287,55 +312,114 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
           </div>
 
           <div className="flex flex-col gap-1.5">
-            {SYSTEM_SYMPTOM_GROUPS.map((grp) => (
-              <details
-                key={grp.id}
-                open={grp.defaultOpen}
-                className="rounded-md bg-surface-input border border-border px-3 py-2 group"
-              >
-                <summary className="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
-                  <span>{lang === 'ku' ? grp.titleKu : grp.title}</span>
-                  <span
-                    className="material-symbols-outlined text-[18px] text-on-surface-muted transition-transform group-open:rotate-180"
-                    aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
-                </summary>
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {grp.symptoms.map((sym) => {
-                    const isSelected = data.hopiFindings.includes(sym);
-                    return (
-                      <button
-                        key={sym}
-                        type="button"
-                        onClick={() => {
-                          onChange((prev) => {
-                            const exists = prev.hopiFindings.includes(sym);
-                            const next = exists
-                              ? prev.hopiFindings.filter((f) => f !== sym)
-                              : [...prev.hopiFindings, sym];
-                            return { ...prev, hopiFindings: next, updatedAt: new Date().toISOString() };
-                          });
+            {SYSTEM_SYMPTOM_GROUPS.map((grp) => {
+              const customList = data.customSystemSymptoms?.[grp.id] || [];
+              const allSymptoms = [...grp.symptoms, ...customList];
+              const isAdding = addingGroupId === grp.id;
+
+              return (
+                <details
+                  key={grp.id}
+                  open={grp.defaultOpen}
+                  className="rounded-md bg-surface-input border border-border px-3 py-2 group"
+                >
+                  <summary className="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface">
+                    <span>{lang === 'ku' ? grp.titleKu : grp.title}</span>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-on-surface-muted transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    >
+                      expand_more
+                    </span>
+                  </summary>
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {allSymptoms.map((sym) => {
+                      const isSelected = data.hopiFindings.includes(sym);
+                      return (
+                        <button
+                          key={sym}
+                          type="button"
+                          onClick={() => {
+                            onChange((prev) => {
+                              const exists = prev.hopiFindings.includes(sym);
+                              const next = exists
+                                ? prev.hopiFindings.filter((f) => f !== sym)
+                                : [...prev.hopiFindings, sym];
+                              return { ...prev, hopiFindings: next, updatedAt: new Date().toISOString() };
+                            });
+                          }}
+                          className={`px-3 py-1.5 rounded-full border font-label text-label-sm transition duration-150 inline-flex items-center gap-1.5 ${
+                            isSelected
+                              ? 'bg-primary-soft border-primary text-on-primary-soft font-semibold'
+                              : 'bg-surface border-border text-on-surface hover:border-primary/50'
+                          }`}
+                        >
+                          {isSelected && (
+                            <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                              check
+                            </span>
+                          )}
+                          <span>{sym}</span>
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      onClick={() => setAddingGroupId(isAdding ? null : grp.id)}
+                      className="px-3 py-1.5 rounded-full border border-dashed border-primary/60 bg-primary-soft/50 text-primary font-label text-label-sm hover:bg-primary-soft transition duration-150 inline-flex items-center gap-1"
+                    >
+                      <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                        add
+                      </span>
+                      <span>{lang === 'ku' ? 'زیادکردن' : 'Add extra'}</span>
+                    </button>
+                  </div>
+
+                  {isAdding && (
+                    <div className="flex items-center gap-2 pt-2.5 mt-2 border-t border-border/60">
+                      <input
+                        type="text"
+                        value={extraInputs[grp.id] || ''}
+                        onChange={(e) =>
+                          setExtraInputs((prev) => ({ ...prev, [grp.id]: e.target.value }))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleAddCustomSymptom(grp.id);
+                          }
                         }}
-                        className={`px-3 py-1.5 rounded-full border font-label text-label-sm transition duration-150 inline-flex items-center gap-1.5 ${
-                          isSelected
-                            ? 'bg-primary-soft border-primary text-on-primary-soft font-semibold'
-                            : 'bg-surface border-border text-on-surface hover:border-primary/50'
-                        }`}
+                        placeholder={
+                          lang === 'ku'
+                            ? `نیشانەی زیادە بۆ ${grp.titleKu}...`
+                            : `Extra ${grp.title} symptom...`
+                        }
+                        autoFocus
+                        className="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface placeholder:text-[#64748B]/55 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleAddCustomSymptom(grp.id)}
+                        className="min-h-[34px] px-3 rounded-lg bg-primary text-on-primary font-label text-label-sm hover:opacity-95 shrink-0 transition"
                       >
-                        {isSelected && (
-                          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-                            check
-                          </span>
-                        )}
-                        <span>{sym}</span>
+                        {lang === 'ku' ? 'زیادبکە' : 'Add'}
                       </button>
-                    );
-                  })}
-                </div>
-              </details>
-            ))}
+                      <button
+                        type="button"
+                        onClick={() => setAddingGroupId(null)}
+                        aria-label="Cancel adding extra symptom"
+                        className="p-1 text-on-surface-muted hover:text-required shrink-0"
+                      >
+                        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                          close
+                        </span>
+                      </button>
+                    </div>
+                  )}
+                </details>
+              );
+            })}
           </div>
         </div>
 
