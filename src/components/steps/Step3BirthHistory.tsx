@@ -135,21 +135,45 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
           <span className="font-label text-label-md text-on-surface">
             Prenatal Exposures &amp; History
           </span>
-          <div className="flex flex-col gap-gutter-xs">
-            {PRENATAL_EXPOSURE_ITEMS.map((item) => (
-              <div key={item.key} className="flex items-center justify-between py-1">
-                <span className="font-body text-body-sm text-on-surface">{item.label}</span>
-                <SegmentedToggle<YesNo>
-                  ariaLabel={item.label}
-                  value={data.prenatalExposures[item.key]}
-                  onChange={(v) => setExposure(item.key, v)}
-                  options={[
-                    { value: 'Yes', label: 'Yes' },
-                    { value: 'No', label: 'No' },
-                  ]}
-                />
-              </div>
-            ))}
+          <div className="flex flex-col gap-2">
+            {PRENATAL_EXPOSURE_ITEMS.map((item) => {
+              const isYes = data.prenatalExposures[item.key] === 'Yes';
+              return (
+                <div key={item.key} className="flex flex-col gap-1.5 py-1.5 border-b border-border/50 last:border-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-body text-body-sm text-on-surface">{item.label}</span>
+                    <SegmentedToggle<YesNo>
+                      ariaLabel={item.label}
+                      value={data.prenatalExposures[item.key]}
+                      onChange={(v) => setExposure(item.key, v)}
+                      options={[
+                        { value: 'Yes', label: 'Yes' },
+                        { value: 'No', label: 'No' },
+                      ]}
+                    />
+                  </div>
+                  {isYes && (
+                    <input
+                      type="text"
+                      value={data.prenatalExposureDetails?.[item.key] || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        onChange((prev) => ({
+                          ...prev,
+                          prenatalExposureDetails: {
+                            ...(prev.prenatalExposureDetails || {}),
+                            [item.key]: val,
+                          },
+                          updatedAt: new Date().toISOString(),
+                        }));
+                      }}
+                      placeholder={`Specify description for ${item.label.toLowerCase()} (e.g. type, duration)...`}
+                      className="w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <textarea
@@ -373,7 +397,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
           subtitle={t.cardPostnatalSub}
         />
 
-        <div className="flex flex-col gap-gutter-xs">
+        <div className="flex flex-col gap-2">
           {(
             [
               { key: 'immediateCrying', label: 'Immediate crying' },
@@ -382,23 +406,48 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
               { key: 'meconium48h', label: 'Meconium within 48h' },
               { key: 'normalMovement', label: 'Normal movement' },
             ] as const
-          ).map((item) => (
-            <div key={item.key} className="flex items-center justify-between py-1">
-              <span className="font-body text-body-sm text-on-surface">{item.label}</span>
-              <SegmentedToggle<YesNo>
-                ariaLabel={item.label}
-                value={data.postnatal[item.key]}
-                onChange={(v) => setPostnatal(item.key, v)}
-                options={[
-                  { value: 'Yes', label: 'Yes' },
-                  { value: 'No', label: 'No' },
-                ]}
-              />
-            </div>
-          ))}
+          ).map((item) => {
+            const isYes = data.postnatal[item.key] === 'Yes';
+            const showDetails = item.key === 'nicuAdmission' && isYes;
+            return (
+              <div key={item.key} className="flex flex-col gap-1.5 py-1 border-b border-border/50 last:border-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-body text-body-sm text-on-surface">{item.label}</span>
+                  <SegmentedToggle<YesNo>
+                    ariaLabel={item.label}
+                    value={data.postnatal[item.key]}
+                    onChange={(v) => setPostnatal(item.key, v)}
+                    options={[
+                      { value: 'Yes', label: 'Yes' },
+                      { value: 'No', label: 'No' },
+                    ]}
+                  />
+                </div>
+                {showDetails && (
+                  <input
+                    type="text"
+                    value={data.postnatalDetails?.[item.key] || ''}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      onChange((prev) => ({
+                        ...prev,
+                        postnatalDetails: {
+                          ...(prev.postnatalDetails || {}),
+                          [item.key]: val,
+                        },
+                        updatedAt: new Date().toISOString(),
+                      }));
+                    }}
+                    placeholder="Specify NICU reason / duration..."
+                    className="w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                  />
+                )}
+              </div>
+            );
+          })}
 
           {/* Neonatal Jaundice + Bilirubin */}
-          <div className="flex flex-col gap-1.5 py-1">
+          <div className="flex flex-col gap-1.5 py-1 border-b border-border/50">
             <div className="flex items-center justify-between">
               <span className="font-body text-body-sm text-on-surface">Neonatal jaundice</span>
               <SegmentedToggle<YesNo>
@@ -427,30 +476,66 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
             )}
           </div>
 
-          <div className="flex items-center justify-between py-1">
-            <span className="font-body text-body-sm text-on-surface">Cyanosis</span>
-            <SegmentedToggle<YesNo>
-              ariaLabel="Cyanosis"
-              value={data.postnatal.cyanosis}
-              onChange={(v) => setPostnatal('cyanosis', v)}
-              options={[
-                { value: 'Yes', label: 'Yes' },
-                { value: 'No', label: 'No' },
-              ]}
-            />
+          <div className="flex flex-col gap-1.5 py-1 border-b border-border/50">
+            <div className="flex items-center justify-between">
+              <span className="font-body text-body-sm text-on-surface">Cyanosis</span>
+              <SegmentedToggle<YesNo>
+                ariaLabel="Cyanosis"
+                value={data.postnatal.cyanosis}
+                onChange={(v) => setPostnatal('cyanosis', v)}
+                options={[
+                  { value: 'Yes', label: 'Yes' },
+                  { value: 'No', label: 'No' },
+                ]}
+              />
+            </div>
+            {data.postnatal.cyanosis === 'Yes' && (
+              <input
+                type="text"
+                value={data.postnatalDetails?.['cyanosis'] || ''}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  onChange((prev) => ({
+                    ...prev,
+                    postnatalDetails: { ...(prev.postnatalDetails || {}), cyanosis: val },
+                    updatedAt: new Date().toISOString(),
+                  }));
+                }}
+                placeholder="Specify cyanosis description..."
+                className="w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              />
+            )}
           </div>
 
-          <div className="flex items-center justify-between py-1">
-            <span className="font-body text-body-sm text-on-surface">Bleeding</span>
-            <SegmentedToggle<YesNo>
-              ariaLabel="Bleeding"
-              value={data.postnatal.bleeding}
-              onChange={(v) => setPostnatal('bleeding', v)}
-              options={[
-                { value: 'Yes', label: 'Yes' },
-                { value: 'No', label: 'No' },
-              ]}
-            />
+          <div className="flex flex-col gap-1.5 py-1">
+            <div className="flex items-center justify-between">
+              <span className="font-body text-body-sm text-on-surface">Bleeding</span>
+              <SegmentedToggle<YesNo>
+                ariaLabel="Bleeding"
+                value={data.postnatal.bleeding}
+                onChange={(v) => setPostnatal('bleeding', v)}
+                options={[
+                  { value: 'Yes', label: 'Yes' },
+                  { value: 'No', label: 'No' },
+                ]}
+              />
+            </div>
+            {data.postnatal.bleeding === 'Yes' && (
+              <input
+                type="text"
+                value={data.postnatalDetails?.['bleeding'] || ''}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  onChange((prev) => ({
+                    ...prev,
+                    postnatalDetails: { ...(prev.postnatalDetails || {}), bleeding: val },
+                    updatedAt: new Date().toISOString(),
+                  }));
+                }}
+                placeholder="Specify bleeding description..."
+                className="w-full px-3 py-1.5 rounded-md bg-surface border border-border font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              />
+            )}
           </div>
         </div>
 

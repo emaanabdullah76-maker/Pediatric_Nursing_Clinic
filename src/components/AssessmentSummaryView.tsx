@@ -183,6 +183,8 @@ export function AssessmentSummaryView({
           backgroundColor: '#ffffff',
           cacheBust: true,
           skipFonts: true,
+          filter: (node) =>
+            !(node instanceof HTMLElement && node.classList.contains('no-print')),
         });
 
         const imgProps = pdf.getImageProperties(dataUrl);
@@ -281,14 +283,14 @@ export function AssessmentSummaryView({
           style={{ width: '794px', boxSizing: 'border-box' }}
         >
           {/* Top Header Banner */}
-          <div className="pdf-section h-auto flex flex-col items-center gap-2 pt-4 pb-5 px-6 border-b-2 border-[#006A5B] bg-[#E6F4F1]/30 rounded-t-lg text-center">
-            <span className="font-headline text-[13px] tracking-wider uppercase text-[#006A5B] font-bold">
+          <div className="pdf-section h-auto flex flex-col items-center gap-2 pt-4 pb-5 px-4 border-b-2 border-[#006A5B] bg-[#E6F4F1]/30 rounded-t-lg text-center">
+            <span className="w-full block font-headline text-[12px] tracking-wider uppercase text-[#006A5B] font-bold leading-normal whitespace-nowrap">
               {t.university}
             </span>
-            <h1 className="font-headline text-[22px] font-bold text-[#0F172A]">
+            <h1 className="w-full block font-headline text-[19px] font-bold text-[#0F172A] leading-normal whitespace-nowrap">
               {t.title}
             </h1>
-            <div className="flex items-center gap-4 font-mono text-[13px] text-[#64748B] pt-1">
+            <div className="w-full flex items-center justify-center gap-4 font-mono text-[12px] text-[#64748B] pt-1 leading-normal">
               <span>{t.date}: {data.clinicalDate || '—'}</span>
               <span>•</span>
               <span>{t.time}: {data.clinicalTime || '—'}</span>
@@ -298,15 +300,15 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 1. Personal History */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec1}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(1)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -340,7 +342,7 @@ export function AssessmentSummaryView({
               </div>
             </div>
             {data.personalHistoryParagraph && (
-              <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0]">
+              <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0] whitespace-pre-wrap">
                 <strong className="text-[#006A5B] block text-xs mb-1">{t.personalParagraph}</strong>
                 {data.personalHistoryParagraph}
               </div>
@@ -348,15 +350,15 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 2. Chief Complaint (CC), HOPI Story & Medications */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec2}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(2)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -389,7 +391,7 @@ export function AssessmentSummaryView({
               {data.hopiNarrative && (
                 <div className="pt-1 border-t border-[#E2E8F0]">
                   <span className="text-[#64748B] block text-[11px] font-semibold">{t.hopiNarrative}</span>
-                  <p className="text-xs text-[#0F172A] mt-0.5">{data.hopiNarrative}</p>
+                  <p className="text-xs text-[#0F172A] mt-0.5 whitespace-pre-wrap">{data.hopiNarrative}</p>
                 </div>
               )}
               <div className="pt-1 border-t border-[#E2E8F0]">
@@ -399,9 +401,9 @@ export function AssessmentSummaryView({
                     {data.medications
                       .filter((m) => m.name.trim())
                       .map((m, idx) => (
-                        <div key={m.id} className="text-xs flex justify-between bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">
-                          <span className="font-semibold">{idx + 1}. {m.name}</span>
-                          <span className="font-mono">{m.dose || '—'} • {m.frequency || '—'} • {m.route === 'Other' ? m.customRoute || 'Other' : m.route}</span>
+                        <div key={m.id} className="text-xs flex justify-between gap-2 bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">
+                          <span className="font-semibold flex-1 min-w-0">{idx + 1}. {m.name}</span>
+                          <span className="font-mono shrink-0 whitespace-nowrap">{m.dose || '—'} • {m.frequency || '—'} • {m.route === 'Other' ? m.customRoute || 'Other' : m.route}</span>
                         </div>
                       ))}
                   </div>
@@ -413,15 +415,15 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 3. Prenatal, Natal & Post-natal History */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec3}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(3)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -449,7 +451,7 @@ export function AssessmentSummaryView({
               </div>
             </div>
             {data.birthHistorySummary && (
-              <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0]">
+              <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0] whitespace-pre-wrap">
                 <strong className="text-[#006A5B] block text-xs mb-1">{t.birthSummary}</strong>
                 {data.birthHistorySummary}
               </div>
@@ -457,15 +459,15 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 4. Past Medical, Past Surgical & Feeding History */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec4}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(4)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -491,23 +493,23 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 5. Immunization History */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec5}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(5)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
             </div>
             <div className="flex flex-col gap-2 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
-              <div className="flex justify-between">
-                <span><strong>{t.iraqiAdherence}</strong> {data.iraqiScheduleAdherence}</span>
-                <span className="font-mono text-xs text-[#006A5B] font-bold">
+              <div className="flex justify-between items-center gap-4">
+                <span className="flex-1 min-w-0"><strong>{t.iraqiAdherence}</strong> {data.iraqiScheduleAdherence}</span>
+                <span className="font-mono text-xs text-[#006A5B] font-bold shrink-0 whitespace-nowrap">
                   {data.checkedVaccines.length} / {TOTAL_VACCINES} {t.dosesCompleted}
                 </span>
               </div>
@@ -523,15 +525,15 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 6. Developmental History */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec6}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(6)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -554,7 +556,7 @@ export function AssessmentSummaryView({
                 <span>{data.devDomains.hearing.status} — {data.devDomains.hearing.note || '—'}</span>
               </div>
               {data.developmentalNotes && (
-                <div className="col-span-2 pt-1 border-t border-[#E2E8F0]">
+                <div className="col-span-2 pt-1 border-t border-[#E2E8F0] whitespace-pre-wrap">
                   <span className="text-[#64748B] block text-[11px] font-semibold">{t.devNotes}</span>
                   <span>{data.developmentalNotes}</span>
                 </div>
@@ -563,15 +565,15 @@ export function AssessmentSummaryView({
           </div>
 
           {/* 7. Family History & Social History */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide">
+          <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec7}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(7)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline"
+                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -597,36 +599,36 @@ export function AssessmentSummaryView({
           </div>
 
           {/* Student Group Signature Block */}
-          <div className="pdf-section h-auto pt-2 pb-3 leading-[1.7] whitespace-pre-wrap break-words overflow-visible border-t-2 border-[#006A5B] pt-4 mt-2">
-            <div className="flex justify-between items-end">
-              <div>
-                <h4 className="font-headline text-[13px] font-bold text-[#006A5B] uppercase">
+          <div className="pdf-section h-auto pt-4 pb-4 leading-normal whitespace-normal break-words border-t-2 border-[#006A5B] mt-3 px-2">
+            <div className="flex justify-between items-end gap-4">
+              <div className="flex-1 min-w-0">
+                <h4 className="font-headline text-[13px] font-bold text-[#006A5B] uppercase tracking-wide">
                   {t.signatureBlockTitle}
                 </h4>
                 <p className="text-xs text-[#64748B] mt-1">
                   {t.signatureBlockSub}
                 </p>
-                <div className="mt-3 flex flex-col gap-1 text-xs">
-                  <span><strong>{t.assessmentDate}</strong> {data.clinicalDate || '—'} ({data.clinicalTime || '—'})</span>
-                  <span><strong>{t.studentMembers}</strong> {activeStudents.join(' • ') || '—'}</span>
+                <div className="mt-3 flex flex-col gap-1.5 text-xs">
+                  <div><strong>{t.assessmentDate}</strong> {data.clinicalDate || '—'} ({data.clinicalTime || '—'})</div>
+                  <div><strong>{t.studentMembers}</strong> {activeStudents.join(' • ') || '—'}</div>
                 </div>
               </div>
-              <div className="text-right flex flex-col items-end">
-                <div className="w-48 h-12 border-b border-[#006A5B] mb-1"></div>
+              <div className="text-right flex flex-col items-end shrink-0">
+                <div className="w-44 h-10 border-b border-[#006A5B] mb-1.5"></div>
                 <span className="text-xs font-semibold text-[#006A5B]">{t.supervisorSign}</span>
               </div>
             </div>
           </div>
 
           {/* Centered Developer Footer */}
-          <div className="pdf-section h-auto flex flex-col items-center gap-2.5 py-4 px-6 text-center text-xs text-[#64748B] border-t border-[#E2E8F0] mt-2 rounded-b-lg bg-[#F4F7F9]">
-            <p className="block leading-relaxed">
+          <div className="pdf-section h-auto flex flex-col items-center justify-center gap-2 py-4 px-6 text-center text-xs text-[#64748B] border-t border-[#E2E8F0] mt-3 rounded-b-lg bg-[#F4F7F9] whitespace-normal break-words leading-normal">
+            <p className="w-full">
               {t.footer1}
             </p>
-            <p className="block leading-relaxed font-bold text-[#006A5B]">
+            <p className="w-full font-bold text-[#006A5B]">
               {t.footer2}
             </p>
-            <p className="block leading-relaxed italic">
+            <p className="w-full italic">
               {t.footer3}
             </p>
           </div>

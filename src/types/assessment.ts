@@ -102,6 +102,7 @@ export interface AssessmentData {
     hospitalization: YesNo;
     vaccineTT: YesNo;
   };
+  prenatalExposureDetails: Record<string, string>;
   prenatalNotes: string;
   deliveryPlace: 'Hospital' | 'Home';
   deliveryType: 'Vaginal' | 'C-Section';
@@ -125,6 +126,7 @@ export interface AssessmentData {
     cyanosis: YesNo;
     bleeding: YesNo;
   };
+  postnatalDetails: Record<string, string>;
   dischargeTime: '24h' | '48h' | 'More';
   dischargeMoreText: string;
   birthHistorySummary: string;

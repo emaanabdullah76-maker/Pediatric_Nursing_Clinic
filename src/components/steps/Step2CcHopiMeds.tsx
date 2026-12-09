@@ -303,16 +303,36 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
                   </span>
                 </summary>
                 <div className="flex flex-wrap gap-1.5 pt-2">
-                  {grp.symptoms.map((sym) => (
-                    <button
-                      key={sym}
-                      type="button"
-                      onClick={() => addFinding(sym)}
-                      className="px-2.5 py-1 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary hover:bg-primary-soft hover:text-on-primary-soft transition duration-150"
-                    >
-                      + {sym}
-                    </button>
-                  ))}
+                  {grp.symptoms.map((sym) => {
+                    const isSelected = data.hopiFindings.includes(sym);
+                    return (
+                      <button
+                        key={sym}
+                        type="button"
+                        onClick={() => {
+                          onChange((prev) => {
+                            const exists = prev.hopiFindings.includes(sym);
+                            const next = exists
+                              ? prev.hopiFindings.filter((f) => f !== sym)
+                              : [...prev.hopiFindings, sym];
+                            return { ...prev, hopiFindings: next, updatedAt: new Date().toISOString() };
+                          });
+                        }}
+                        className={`px-3 py-1.5 rounded-full border font-label text-label-sm transition duration-150 inline-flex items-center gap-1.5 ${
+                          isSelected
+                            ? 'bg-primary-soft border-primary text-on-primary-soft font-semibold'
+                            : 'bg-surface border-border text-on-surface hover:border-primary/50'
+                        }`}
+                      >
+                        {isSelected && (
+                          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                            check
+                          </span>
+                        )}
+                        <span>{sym}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </details>
             ))}

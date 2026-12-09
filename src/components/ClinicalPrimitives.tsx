@@ -166,17 +166,22 @@ export function ChipButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`${compact ? 'px-2.5 py-1 text-label-sm' : 'px-3 py-1.5 text-label-sm'} ${
+      className={`${compact ? 'px-2.5 py-1 text-label-sm' : 'px-3.5 py-1.5 text-label-sm'} ${
         mono ? 'font-mono text-mono-sm' : 'font-label'
-      } rounded-full border transition duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+      } rounded-full border transition duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary inline-flex items-center gap-1.5 ${
         active
-          ? 'bg-primary-soft border-primary text-on-primary-soft'
+          ? 'bg-primary-soft border-primary text-on-primary-soft font-semibold'
           : `${
               surface === 'white' ? 'bg-surface' : 'bg-surface-input'
             } border-border text-on-surface hover:border-primary/50`
       }`}
     >
-      {label}
+      {active && (
+        <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+          check
+        </span>
+      )}
+      <span>{label}</span>
     </button>
   );
 }
