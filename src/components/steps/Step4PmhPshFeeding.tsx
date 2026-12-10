@@ -238,7 +238,7 @@ export function Step4PmhPshFeeding({ data, onChange, lang }: StepProps) {
             <button
               type="button"
               onClick={addOperation}
-              className="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition duration-150"
+              className="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 add
@@ -315,7 +315,7 @@ export function Step4PmhPshFeeding({ data, onChange, lang }: StepProps) {
                 type="button"
                 aria-pressed={data.feedingType === opt.value}
                 onClick={() => updateField('feedingType', opt.value)}
-                className={`py-2 px-1.5 rounded-full border font-label text-label-sm transition duration-150 ${
+                className={`py-2 px-1.5 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                   data.feedingType === opt.value
                     ? 'bg-primary-soft border-primary text-on-primary-soft'
                     : 'bg-surface-input border-border text-on-surface hover:border-primary/50'

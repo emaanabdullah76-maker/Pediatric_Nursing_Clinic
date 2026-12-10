@@ -192,7 +192,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
                 data.prenatalNotes ? `${data.prenatalNotes}\n• ` : '• '
               )
             }
-            className="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition duration-150"
+            className="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98]"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               add
@@ -298,7 +298,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
                   type="button"
                   aria-pressed={data.instrumentsUsed === inst}
                   onClick={() => updateField('instrumentsUsed', inst)}
-                  className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition duration-150 ${
+                  className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                     data.instrumentsUsed === inst
                       ? 'bg-primary-soft border-primary text-on-primary-soft'
                       : 'bg-surface-input border-border text-on-surface hover:border-primary/50'
@@ -587,7 +587,7 @@ export function Step3BirthHistory({ data, onChange, lang }: StepProps) {
                 data.birthHistorySummary ? `${data.birthHistorySummary}\n• ` : '• '
               )
             }
-            className="self-start inline-flex items-center gap-1 text-on-primary-soft hover:opacity-80 font-label text-label-md transition duration-150"
+            className="self-start inline-flex items-center gap-1 text-on-primary-soft hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98]"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               add_circle

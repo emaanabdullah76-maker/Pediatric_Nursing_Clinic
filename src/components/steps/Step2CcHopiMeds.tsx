@@ -245,7 +245,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
                     type="button"
                     aria-pressed={data.hopiSeverity === item.val}
                     onClick={() => updateField('hopiSeverity', item.val)}
-                    className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition duration-150 ${
+                    className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                       data.hopiSeverity === item.val
                         ? 'bg-primary-soft border-primary text-on-primary-soft'
                         : 'bg-surface-input border-border text-on-surface hover:border-primary/50'
@@ -348,7 +348,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
                               return { ...prev, hopiFindings: next, updatedAt: new Date().toISOString() };
                             });
                           }}
-                          className={`px-3 py-1.5 rounded-full border font-label text-label-sm transition duration-150 inline-flex items-center gap-1.5 ${
+                          className={`px-3 py-1.5 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] inline-flex items-center gap-1.5 ${
                             isSelected
                               ? 'bg-primary-soft border-primary text-on-primary-soft font-semibold'
                               : 'bg-surface border-border text-on-surface hover:border-primary/50'
@@ -367,7 +367,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
                     <button
                       type="button"
                       onClick={() => setAddingGroupId(isAdding ? null : grp.id)}
-                      className="px-3 py-1.5 rounded-full border border-dashed border-primary/60 bg-primary-soft/50 text-primary font-label text-label-sm hover:bg-primary-soft transition duration-150 inline-flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-full border border-dashed border-primary/60 bg-primary-soft/50 text-primary font-label text-label-sm hover:bg-primary-soft transition-all duration-150 ease-out active:scale-[0.98] inline-flex items-center gap-1"
                     >
                       <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                         add
@@ -401,7 +401,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
                       <button
                         type="button"
                         onClick={() => handleAddCustomSymptom(grp.id)}
-                        className="min-h-[34px] px-3 rounded-lg bg-primary text-on-primary font-label text-label-sm hover:opacity-95 shrink-0 transition"
+                        className="min-h-[34px] px-3 rounded-lg bg-primary text-on-primary font-label text-label-sm hover:bg-[#075985] shrink-0 transition-all duration-150 ease-out active:scale-[0.98]"
                       >
                         {lang === 'ku' ? 'زیادبکە' : 'Add'}
                       </button>
@@ -476,7 +476,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
             <button
               type="button"
               onClick={() => addFinding('')}
-              className="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition duration-150"
+              className="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 add
@@ -595,7 +595,7 @@ export function Step2CcHopiMeds({ data, onChange, lang, validationErrors = [] }:
         <button
           type="button"
           onClick={addMedication}
-          className="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition duration-150"
+          className="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98]"
         >
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
             add

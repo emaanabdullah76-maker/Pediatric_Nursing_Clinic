@@ -310,7 +310,7 @@ export function AssessmentSummaryView({
   return (
     <div className="flex flex-col gap-gutter-lg pb-12">
       {/* Action Header Banner */}
-      <section className="no-print bg-primary-soft border border-primary rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section className="no-print bg-primary-soft border border-[#0369A1]/30 rounded-lg p-gutter-xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-start gap-gutter-sm min-w-0">
           <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shrink-0">
             <span className="material-symbols-outlined material-symbols-filled text-[22px]" aria-hidden="true">
@@ -322,7 +322,7 @@ export function AssessmentSummaryView({
               {lang === 'ku' ? 'هەڵسەنگاندنی کلینیکی تەواو بوو' : 'Clinical Assessment Complete'}
             </h2>
             <p className="font-body text-body-sm text-on-surface truncate">
-              {data.patientName || 'Unnamed Patient'} • {data.patientAge || '—'} yrs • {data.sex} • {data.bloodGroup}
+              {data.patientName || 'Unnamed Patient'} • {data.patientAge || '0'}y {data.patientAgeMonths ? `${data.patientAgeMonths}m` : ''} • {data.sex} • {data.bloodGroup}
             </p>
           </div>
         </div>
@@ -332,24 +332,49 @@ export function AssessmentSummaryView({
             type="button"
             onClick={handleExportPdf}
             disabled={exporting}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-95 disabled:opacity-50 transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0369A1] text-white font-label text-label-sm hover:bg-[#075985] disabled:opacity-60 transition-all duration-150 ease-out active:scale-[0.98]"
           >
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-              picture_as_pdf
+            {exporting ? (
+              <svg
+                className="w-4 h-4 animate-spin shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                />
+                <path
+                  className="opacity-90"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"
+                />
+              </svg>
+            ) : (
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                picture_as_pdf
+              </span>
+            )}
+            <span className={exporting ? 'animate-pulse' : ''}>
+              {exporting ? t.generating : t.downloadPdf}
             </span>
-            <span>{exporting ? t.generating : t.downloadPdf}</span>
           </button>
           <button
             type="button"
             onClick={onCloseSummary}
-            className="px-4 py-2.5 rounded-full bg-surface border border-border text-on-surface font-label text-label-sm hover:border-primary transition"
+            className="px-4 py-2.5 rounded-full bg-surface border border-[#E2E8F0] text-on-surface font-label text-label-sm hover:border-[#0369A1] transition-all duration-150 ease-out active:scale-[0.98]"
           >
             {t.backToForm}
           </button>
           <button
             type="button"
             onClick={onStartNewPatient}
-            className="px-4 py-2.5 rounded-full bg-surface border border-primary/30 text-primary font-label text-label-sm hover:bg-primary/10 transition"
+            className="px-4 py-2.5 rounded-full bg-surface border border-[#0369A1]/30 text-[#0369A1] font-label text-label-sm hover:bg-[#E0F2FE] transition-all duration-150 ease-out active:scale-[0.98]"
           >
             {t.newPatient}
           </button>
@@ -359,14 +384,14 @@ export function AssessmentSummaryView({
       {/* AI Patient History Generator Control + Editable Screen Box */}
       <section
         dir={lang === 'ku' ? 'rtl' : 'ltr'}
-        className="no-print bg-white border border-[#CBD5E1] rounded-lg p-gutter-lg shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col gap-3"
+        className="no-print bg-white border border-[#E2E8F0] rounded-lg p-gutter-lg shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] flex flex-col gap-3"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
             <h3 className="font-headline text-title-sm text-[#0F172A]">
               {t.aiBoxTitle}
             </h3>
-            <p className="font-body text-body-sm text-[#64748B]">
+            <p className="font-body text-body-sm text-[#475569]">
               {t.aiBoxHint}
             </p>
           </div>
@@ -375,7 +400,7 @@ export function AssessmentSummaryView({
             type="button"
             onClick={handleGenerateAiHistory}
             disabled={aiLoading}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#E6F4F1] text-[#006A5B] border border-[#006A5B]/30 font-label text-label-sm font-semibold hover:bg-[#006A5B] hover:text-white disabled:opacity-60 transition duration-150 shrink-0 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#E0F2FE] text-[#0369A1] border border-[#0369A1]/30 font-label text-label-sm font-semibold hover:bg-[#0369A1] hover:text-white disabled:opacity-60 transition-all duration-150 ease-out active:scale-[0.98] shrink-0 whitespace-nowrap"
           >
             {aiLoading && (
               <svg
@@ -390,16 +415,18 @@ export function AssessmentSummaryView({
                   cy="12"
                   r="10"
                   stroke="currentColor"
-                  strokeWidth="3"
+                  strokeWidth="2.5"
                 />
                 <path
-                  className="opacity-85"
+                  className="opacity-90"
                   fill="currentColor"
                   d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"
                 />
               </svg>
             )}
-            <span>{aiLoading ? t.generatingAiHistory : t.generateAiHistory}</span>
+            <span className={aiLoading ? 'animate-pulse' : ''}>
+              {aiLoading ? t.generatingAiHistory : t.generateAiHistory}
+            </span>
           </button>
         </div>
 
@@ -415,13 +442,13 @@ export function AssessmentSummaryView({
         {data.aiPatientHistory !== undefined && data.aiPatientHistory.trim().length > 0 && (
           <div className="flex flex-col gap-1.5 pt-1 border-t border-[#E2E8F0]">
             <div className="flex items-center justify-between">
-              <span className="font-label text-label-sm text-[#006A5B]">
+              <span className="font-label text-label-sm text-[#0369A1]">
                 {t.clinicalHistorySummary}
               </span>
               <button
                 type="button"
                 onClick={() => onUpdateAiHistory('')}
-                className="text-xs text-[#64748B] hover:text-red-600 underline"
+                className="text-xs text-[#475569] hover:text-red-600 underline transition-colors duration-150"
               >
                 {t.aiClear}
               </button>
@@ -432,14 +459,14 @@ export function AssessmentSummaryView({
               value={data.aiPatientHistory}
               onChange={(e) => onUpdateAiHistory(e.target.value)}
               aria-label={t.clinicalHistorySummary}
-              className="w-full px-3.5 py-2.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] font-body text-body-md text-[#0F172A] leading-[1.7] whitespace-pre-wrap break-words focus:bg-white focus:border-[#006A5B] focus:ring-1 focus:ring-[#006A5B] focus:outline-none transition duration-150"
+              className="w-full px-3.5 py-2.5 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] font-body text-body-md text-[#0F172A] leading-[1.7] whitespace-pre-wrap break-words focus:bg-white focus:border-[#0369A1] focus:outline-none transition duration-150"
             />
           </div>
         )}
       </section>
 
       {/* PDF Report Container with skipFonts: true to prevent CORS security errors */}
-      <div className="overflow-x-auto bg-[#F4F7F9] p-4 rounded-lg border border-border">
+      <div className="overflow-x-auto bg-[#F4F7FA]/80 p-4 rounded-lg border border-[#E2E8F0]">
         <div
           id="pediatric-pdf-report"
           ref={reportRef}
@@ -447,17 +474,17 @@ export function AssessmentSummaryView({
           className={`w-[794px] mx-auto bg-white text-[#0F172A] p-7 shadow-lg flex flex-col gap-6 ${
             lang === 'ku' ? 'rtl font-["Noto_Sans_Arabic",sans-serif]' : 'font-["Source_Sans_3",sans-serif]'
           }`}
-          style={{ width: '794px', boxSizing: 'border-box' }}
+          style={{ width: '794px', boxSizing: 'border-box', backgroundColor: '#ffffff' }}
         >
           {/* Top Header Banner */}
-          <div className="pdf-section h-auto flex flex-col items-center gap-2 pt-4 pb-5 px-4 border-b-2 border-[#006A5B] bg-[#E6F4F1]/30 rounded-t-lg text-center">
-            <span className="w-full block font-headline text-[12px] tracking-wider uppercase text-[#006A5B] font-bold leading-normal whitespace-nowrap">
+          <div className="pdf-section h-auto flex flex-col items-center gap-2 pt-4 pb-5 px-4 border-b-2 border-[#0369A1] bg-white rounded-t-lg text-center">
+            <span className="w-full block font-headline text-[12px] tracking-wider uppercase text-[#0369A1] font-bold leading-normal whitespace-nowrap">
               {t.university}
             </span>
             <h1 className="w-full block font-headline text-[19px] font-bold text-[#0F172A] leading-normal whitespace-nowrap">
               {t.title}
             </h1>
-            <div className="w-full flex items-center justify-center gap-4 font-mono text-[12px] text-[#64748B] pt-1 leading-normal">
+            <div className="w-full flex items-center justify-center gap-4 font-mono text-[12px] text-[#475569] pt-1 leading-normal">
               <span>{t.date}: {data.clinicalDate || '—'}</span>
               <span>•</span>
               <span>{t.time}: {data.clinicalTime || '—'}</span>
@@ -473,7 +500,7 @@ export function AssessmentSummaryView({
               className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]"
             >
               <div className="flex items-center justify-between gap-4 mb-2">
-                <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+                <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                   {t.clinicalHistorySummary}
                 </h3>
               </div>
@@ -489,13 +516,13 @@ export function AssessmentSummaryView({
           {/* 1. Personal History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec1}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(1)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -507,7 +534,7 @@ export function AssessmentSummaryView({
               </div>
               <div>
                 <span className="text-[#64748B] block text-[11px] font-semibold">{t.patientNameAge}</span>
-                <span className="font-medium">{data.patientName || '—'} ({data.patientAge || '—'} yrs, DOB: {data.patientDob || '—'})</span>
+                <span className="font-medium">{data.patientName || '—'} ({data.patientAge || '0'}y {data.patientAgeMonths ? `${data.patientAgeMonths}m` : ''}, DOB: {data.patientDob || '—'})</span>
               </div>
               <div>
                 <span className="text-[#64748B] block text-[11px] font-semibold">{t.sexBlood}</span>
@@ -530,7 +557,7 @@ export function AssessmentSummaryView({
             </div>
             {data.personalHistoryParagraph && (
               <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0] whitespace-pre-wrap">
-                <strong className="text-[#006A5B] block text-xs mb-1">{t.personalParagraph}</strong>
+                <strong className="text-[#0369A1] block text-xs mb-1">{t.personalParagraph}</strong>
                 {data.personalHistoryParagraph}
               </div>
             )}
@@ -539,13 +566,13 @@ export function AssessmentSummaryView({
           {/* 2. Chief Complaint (CC), HOPI Story & Medications */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec2}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(2)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -553,7 +580,7 @@ export function AssessmentSummaryView({
             <div className="flex flex-col gap-2.5 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
               <div>
                 <span className="text-[#64748B] block text-[11px] font-semibold">{t.cc}</span>
-                <span className="font-medium text-[14px] text-[#006A5B]">{data.ccText || '—'}</span>
+                <span className="font-medium text-[14px] text-[#0369A1]">{data.ccText || '—'}</span>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#E2E8F0]">
                 <div>
@@ -604,13 +631,13 @@ export function AssessmentSummaryView({
           {/* 3. Prenatal, Natal & Post-natal History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec3}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(3)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -639,7 +666,7 @@ export function AssessmentSummaryView({
             </div>
             {data.birthHistorySummary && (
               <div className="mt-3 text-[13px] text-[#0F172A] bg-white p-3 rounded-md border border-[#E2E8F0] whitespace-pre-wrap">
-                <strong className="text-[#006A5B] block text-xs mb-1">{t.birthSummary}</strong>
+                <strong className="text-[#0369A1] block text-xs mb-1">{t.birthSummary}</strong>
                 {data.birthHistorySummary}
               </div>
             )}
@@ -648,13 +675,13 @@ export function AssessmentSummaryView({
           {/* 4. Past Medical, Past Surgical & Feeding History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec4}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(4)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -682,13 +709,13 @@ export function AssessmentSummaryView({
           {/* 5. Immunization History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec5}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(5)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -696,7 +723,7 @@ export function AssessmentSummaryView({
             <div className="flex flex-col gap-2 text-[13px] bg-[#F8FAFC] p-3.5 rounded-lg border border-[#E2E8F0]">
               <div className="flex justify-between items-center gap-4">
                 <span className="flex-1 min-w-0"><strong>{t.iraqiAdherence}</strong> {data.iraqiScheduleAdherence}</span>
-                <span className="font-mono text-xs text-[#006A5B] font-bold shrink-0 whitespace-nowrap">
+                <span className="font-mono text-xs text-[#0369A1] font-bold shrink-0 whitespace-nowrap">
                   {data.checkedVaccines.length} / {TOTAL_VACCINES} {t.dosesCompleted}
                 </span>
               </div>
@@ -714,13 +741,13 @@ export function AssessmentSummaryView({
           {/* 6. Developmental History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec6}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(6)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -754,13 +781,13 @@ export function AssessmentSummaryView({
           {/* 7. Family History & Social History */}
           <div className="pdf-section h-auto pt-2 pb-4 leading-[1.7] whitespace-normal break-words overflow-visible border-b border-[#E2E8F0]">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#006A5B] uppercase tracking-wide whitespace-nowrap leading-normal">
+              <h3 className="flex-1 min-w-0 font-headline text-[15px] font-bold text-[#0369A1] uppercase tracking-wide whitespace-nowrap leading-normal">
                 {t.sec7}
               </h3>
               <button
                 type="button"
                 onClick={() => onEditStep(7)}
-                className="no-print text-xs text-[#64748B] hover:text-[#006A5B] underline whitespace-nowrap shrink-0"
+                className="no-print text-xs text-[#64748B] hover:text-[#0369A1] underline whitespace-nowrap shrink-0"
               >
                 {t.edit}
               </button>
@@ -786,10 +813,10 @@ export function AssessmentSummaryView({
           </div>
 
           {/* Student Group Signature Block */}
-          <div className="pdf-section h-auto pt-4 pb-4 leading-normal whitespace-normal break-words border-t-2 border-[#006A5B] mt-3 px-2">
+          <div className="pdf-section h-auto pt-4 pb-4 leading-normal whitespace-normal break-words border-t-2 border-[#0369A1] mt-3 px-2">
             <div className="flex justify-between items-end gap-4">
               <div className="flex-1 min-w-0">
-                <h4 className="font-headline text-[13px] font-bold text-[#006A5B] uppercase tracking-wide">
+                <h4 className="font-headline text-[13px] font-bold text-[#0369A1] uppercase tracking-wide">
                   {t.signatureBlockTitle}
                 </h4>
                 <p className="text-xs text-[#64748B] mt-1">
@@ -801,25 +828,25 @@ export function AssessmentSummaryView({
                 </div>
               </div>
               <div className="text-right flex flex-col items-end shrink-0">
-                <div className="w-44 h-10 border-b border-[#006A5B] mb-1.5"></div>
-                <span className="text-xs font-semibold text-[#006A5B]">{t.supervisorSign}</span>
+                <div className="w-44 h-10 border-b border-[#0369A1] mb-1.5"></div>
+                <span className="text-xs font-semibold text-[#0369A1]">{t.supervisorSign}</span>
               </div>
             </div>
           </div>
 
           {/* Centered Developer Footer */}
-          <div className="pdf-section h-auto flex flex-col items-center justify-center gap-1.5 py-4 px-6 text-center text-xs text-[#64748B] border-t border-[#E2E8F0] mt-3 rounded-b-lg bg-[#F4F7F9] whitespace-normal break-words leading-normal">
+          <div className="pdf-section h-auto flex flex-col items-center justify-center gap-1.5 py-4 px-6 text-center text-xs text-[#475569] border-t border-[#E2E8F0] mt-3 rounded-b-lg bg-white whitespace-normal break-words leading-normal">
             <p className="w-full">
               {t.footer1}
             </p>
-            <p className="w-full font-bold text-[#006A5B]">
+            <p className="w-full font-bold text-[#0369A1]">
               {t.footer2}
             </p>
             <a
               href="https://www.facebook.com/share/153thXjanYV/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full block text-center whitespace-nowrap leading-normal text-[#006A5B] hover:underline font-medium"
+              className="w-full block text-center whitespace-nowrap leading-normal text-[#0369A1] hover:underline font-medium"
             >
               {t.facebookLabel}
             </a>

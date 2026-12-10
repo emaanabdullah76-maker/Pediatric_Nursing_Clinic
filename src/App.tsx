@@ -30,7 +30,11 @@ function loadInitialAssessment(): AssessmentData {
     if (raw) {
       const parsed = JSON.parse(raw) as AssessmentData;
       if (parsed && typeof parsed === 'object' && parsed.id) {
-        return parsed;
+        return {
+          ...createBlankAssessment(),
+          ...parsed,
+          patientAgeMonths: parsed.patientAgeMonths ?? '',
+        };
       }
     }
   } catch {
@@ -98,7 +102,7 @@ export default function App() {
     if (currentStep === 1) {
       const errs: string[] = [];
       if (!data.patientName.trim()) errs.push('patientName');
-      if (!data.patientAge.trim()) errs.push('patientAge');
+      if (!data.patientAge.trim() && !data.patientAgeMonths.trim()) errs.push('patientAge');
       if (!data.residence.trim()) errs.push('residence');
 
       const anyBanned = data.students.some((s) => isBannedStudentName(s));
@@ -163,11 +167,11 @@ export default function App() {
   const anyStudentBanned = data.students.some((s) => isBannedStudentName(s));
 
   return (
-    <div className={`overflow-x-hidden w-full min-h-screen bg-background text-on-surface font-body ${lang === 'ku' ? 'rtl font-["Noto_Sans_Arabic",sans-serif]' : ''}`}>
+    <div className={`overflow-x-hidden w-full min-h-screen medical-pattern-bg text-on-surface font-body ${lang === 'ku' ? 'rtl font-["Noto_Sans_Arabic",sans-serif]' : ''}`}>
       <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6 lg:items-start">
         {/* Desktop & Landscape iPad Left Navigation Sidebar */}
         <aside className="no-print hidden lg:flex lg:w-64 shrink-0 lg:sticky lg:top-6 lg:py-6 flex-col gap-gutter-lg">
-          <div className="bg-surface rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-md">
+          <div className="bg-surface border border-[#E2E8F0] rounded-lg p-gutter-xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-md">
             <div className="flex flex-col gap-0.5">
               <span className="font-headline text-headline-md text-on-surface">
                 {t.clinicTitle}
@@ -206,7 +210,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowSummary((v) => !v)}
-              className="w-full inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft font-label text-label-sm hover:bg-primary/15 transition whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft font-label text-label-sm hover:bg-primary/15 transition-all duration-150 ease-out active:scale-[0.98] whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                 assignment
@@ -217,7 +221,7 @@ export default function App() {
 
           <nav
             aria-label="Clinical assessment steps"
-            className="bg-surface rounded-lg p-gutter-md shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-1"
+            className="bg-surface border border-[#E2E8F0] rounded-lg p-gutter-md shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] flex flex-col gap-1"
           >
             {STEP_META.map((item) => {
               const isActive = !showSummary && currentStep === item.step;
@@ -227,7 +231,7 @@ export default function App() {
                   key={item.step}
                   type="button"
                   onClick={() => handleStepSelect(item.step)}
-                  className={`w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-start transition duration-150 ${
+                  className={`w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-start transition-all duration-150 ease-out active:scale-[0.98] ${
                     isActive
                       ? 'bg-primary-soft text-on-primary-soft border border-primary/40'
                       : 'text-on-surface hover:bg-surface-input border border-transparent'
@@ -256,10 +260,10 @@ export default function App() {
         {/* Main Responsive Clinical Intake Shell */}
         <div
           id="app-shell"
-          className="min-h-screen w-full md:max-w-3xl lg:max-w-4xl mx-auto lg:flex-1 min-w-0 bg-background flex flex-col pb-28"
+          className="min-h-screen w-full md:max-w-3xl lg:max-w-4xl mx-auto lg:flex-1 min-w-0 flex flex-col pb-28"
         >
           {/* Sticky Header */}
-          <header className="no-print sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-border px-4 md:px-6 py-gutter-md flex flex-col gap-gutter-md lg:rounded-b-lg">
+          <header className="no-print sticky top-0 z-40 bg-white/[0.94] backdrop-blur-[10px] border-b border-[#E2E8F0] px-4 md:px-6 py-gutter-md flex flex-col gap-gutter-md lg:rounded-b-lg">
             <div className="flex items-center justify-between gap-gutter-sm">
               <div className="flex flex-col min-w-0">
                 <h1
@@ -284,7 +288,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setLang('en')}
-                    className={`h-8 px-3 rounded-full text-xs font-medium transition duration-150 shrink-0 whitespace-nowrap flex items-center justify-center ${
+                    className={`h-8 px-3 rounded-full text-xs font-medium transition-all duration-150 ease-out active:scale-[0.98] shrink-0 whitespace-nowrap flex items-center justify-center ${
                       lang === 'en'
                         ? 'bg-primary text-on-primary'
                         : 'text-on-surface-muted hover:text-on-surface'
@@ -295,7 +299,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setLang('ku')}
-                    className={`h-8 px-3 rounded-full text-xs font-medium transition duration-150 shrink-0 whitespace-nowrap flex items-center justify-center ${
+                    className={`h-8 px-3 rounded-full text-xs font-medium transition-all duration-150 ease-out active:scale-[0.98] shrink-0 whitespace-nowrap flex items-center justify-center ${
                       lang === 'ku'
                         ? 'bg-primary text-on-primary'
                         : 'text-on-surface-muted hover:text-on-surface'
@@ -309,7 +313,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShowNewPatientModal(true)}
-                  className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft hover:bg-primary/15 transition duration-150 shrink-0 whitespace-nowrap text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full bg-primary-soft border border-primary/25 text-on-primary-soft hover:bg-primary/15 transition-all duration-150 ease-out active:scale-[0.98] shrink-0 whitespace-nowrap text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                     refresh
@@ -345,7 +349,7 @@ export default function App() {
                   aria-label={`Step ${currentStep} of 7`}
                 >
                   <div
-                    className="h-full rounded-full bg-primary transition-all duration-200 ease-out"
+                    className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
                     style={{
                       width: currentStep === 1 ? '14.3%' : `${stepInfo.percent}%`,
                     }}
@@ -359,7 +363,7 @@ export default function App() {
                       type="button"
                       onClick={() => handleStepSelect(s.step)}
                       aria-label={`Go to step ${s.step}`}
-                      className={`flex-1 py-1 rounded-full font-mono text-[11px] transition ${
+                      className={`flex-1 py-1 rounded-full font-mono text-[11px] transition-all duration-150 ease-out active:scale-[0.98] ${
                         currentStep === s.step
                           ? 'bg-primary text-on-primary font-semibold'
                           : s.step < currentStep
@@ -374,7 +378,7 @@ export default function App() {
                     type="button"
                     onClick={() => setShowSummary(true)}
                     aria-label="View clinical summary"
-                    className="px-2 py-1 rounded-full bg-surface-input border border-border text-primary font-label text-[11px]"
+                    className="px-2 py-1 rounded-full bg-surface-input border border-border text-primary font-label text-[11px] transition-all duration-150 ease-out active:scale-[0.98]"
                   >
                     <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
                       assignment
@@ -413,22 +417,24 @@ export default function App() {
           {/* Main Scrollable Content */}
           <main className="flex-1 px-4 md:px-6 py-gutter-lg flex flex-col gap-gutter-lg">
             {showSummary ? (
-              <AssessmentSummaryView
-                data={data}
-                lang={lang}
-                onEditStep={(step) => handleStepSelect(step)}
-                onStartNewPatient={() => setShowNewPatientModal(true)}
-                onCloseSummary={() => setShowSummary(false)}
-                onUpdateAiHistory={(history) =>
-                  setData((prev) => ({
-                    ...prev,
-                    aiPatientHistory: history,
-                    updatedAt: new Date().toISOString(),
-                  }))
-                }
-              />
+              <div key="summary" className="animate-step-enter">
+                <AssessmentSummaryView
+                  data={data}
+                  lang={lang}
+                  onEditStep={(step) => handleStepSelect(step)}
+                  onStartNewPatient={() => setShowNewPatientModal(true)}
+                  onCloseSummary={() => setShowSummary(false)}
+                  onUpdateAiHistory={(history) =>
+                    setData((prev) => ({
+                      ...prev,
+                      aiPatientHistory: history,
+                      updatedAt: new Date().toISOString(),
+                    }))
+                  }
+                />
+              </div>
             ) : (
-              <>
+              <div key={currentStep} className="animate-step-enter flex flex-col gap-gutter-lg">
                 {currentStep === 1 && (
                   <Step1GroupPersonal
                     data={data}
@@ -469,12 +475,12 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowDeveloperModal(true)}
-                    className="px-2.5 py-0.5 rounded-full bg-surface border border-border text-[11px] font-medium text-on-surface-muted hover:text-[#006A5B] hover:border-[#006A5B]/40 transition"
+                    className="px-2.5 py-0.5 rounded-full bg-surface border border-[#E2E8F0] text-[11px] font-medium text-on-surface-muted hover:text-[#0369A1] hover:border-[#0369A1]/40 transition-all duration-150 ease-out active:scale-[0.98]"
                   >
                     Developer Contact
                   </button>
                 </div>
-              </>
+              </div>
             )}
           </main>
 
@@ -483,7 +489,7 @@ export default function App() {
 
       {/* Fixed Bottom Action Bar */}
       {!showSummary && (
-        <footer className="no-print fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] py-3 shadow-lg">
+        <footer className="no-print fixed bottom-0 inset-x-0 z-50 bg-white/[0.94] backdrop-blur-[10px] border-t border-[#E2E8F0] py-3 shadow-lg">
           <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6">
             <div className="hidden lg:block lg:w-64 shrink-0" aria-hidden="true" />
             <div className="w-full max-w-md md:max-w-3xl lg:max-w-4xl mx-auto lg:flex-1 px-4 md:px-6">
@@ -492,7 +498,7 @@ export default function App() {
                   type="button"
                   onClick={handleNext}
                   disabled={anyStudentBanned}
-                  className="w-full h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-2 bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
+                  className="w-full h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-2 bg-primary text-on-primary shadow-sm hover:bg-[#075985] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
                 >
                   <span>{t.saveNext}</span>
                 </button>
@@ -501,7 +507,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="col-span-1 h-12 px-5 rounded-2xl inline-flex items-center justify-center bg-surface-input border border-border text-on-surface hover:border-primary transition duration-150 text-sm font-semibold whitespace-nowrap"
+                    className="col-span-1 h-12 px-5 rounded-2xl inline-flex items-center justify-center bg-surface-input border border-[#CBD5E1] text-on-surface hover:border-primary transition-all duration-150 ease-out active:scale-[0.98] text-sm font-semibold whitespace-nowrap"
                   >
                     <span>{t.back}</span>
                   </button>
@@ -509,7 +515,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="col-span-2 h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
+                    className="col-span-2 h-12 px-5 rounded-2xl inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-sm hover:bg-[#075985] active:scale-[0.98] transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 text-sm font-semibold whitespace-nowrap"
                   >
                     <span>
                       {currentStep === 7 ? t.saveComplete : t.saveNext}

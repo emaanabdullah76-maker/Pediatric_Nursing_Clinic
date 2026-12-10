@@ -56,6 +56,7 @@ export interface AssessmentData {
   students: string[];
   patientName: string;
   patientAge: string;
+  patientAgeMonths: string;
   patientDob: string;
   sex: SexOption;
   bloodGroup: BloodGroupOption;

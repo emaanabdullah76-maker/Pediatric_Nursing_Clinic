@@ -18,7 +18,7 @@ export function DeveloperInfoModal({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4 animate-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="developer-info-modal-title"
@@ -26,12 +26,12 @@ export function DeveloperInfoModal({
     >
       <div
         dir={lang === 'ku' ? 'rtl' : 'ltr'}
-        className="w-full max-w-sm bg-surface rounded-2xl border border-border shadow-xl p-6 flex flex-col gap-4"
+        className="w-full max-w-sm bg-surface rounded-2xl border border-[#E2E8F0] shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12)] p-6 flex flex-col gap-4 animate-step-enter"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#E6F4F1] text-[#006A5B] shrink-0">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#E0F2FE] text-[#0369A1] shrink-0">
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 person
               </span>
@@ -48,7 +48,7 @@ export function DeveloperInfoModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-input border border-border text-on-surface-muted hover:text-on-surface transition"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-input border border-[#E2E8F0] text-on-surface-muted hover:text-on-surface transition-all duration-150 ease-out active:scale-[0.98]"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               close
@@ -56,7 +56,7 @@ export function DeveloperInfoModal({
           </button>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-surface-input border border-border flex flex-col gap-1">
+        <div className="p-3.5 rounded-xl bg-surface-input border border-[#E2E8F0] flex flex-col gap-1">
           <span className="font-headline text-title-sm text-on-surface">
             Ab Emaan
           </span>
@@ -69,7 +69,7 @@ export function DeveloperInfoModal({
           href={FACEBOOK_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#E6F4F1] border border-[#006A5B]/25 text-[#006A5B] font-label text-label-md hover:bg-[#006A5B] hover:text-white transition duration-150"
+          className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#E0F2FE] border border-[#0369A1]/25 text-[#0369A1] font-label text-label-md hover:bg-[#0369A1] hover:text-white transition-all duration-150 ease-out active:scale-[0.98]"
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
             <svg

@@ -16,11 +16,11 @@ export function ClinicalCard({
   return (
     <section
       aria-labelledby={ariaLabelledBy}
-      className={`${
+      className={`bg-surface ${
         highlighted
-          ? 'bg-primary-soft border border-primary'
-          : 'bg-surface'
-      } rounded-lg p-gutter-xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-gutter-lg ${className}`}
+          ? 'border border-[#0369A1]/35'
+          : 'border border-[#E2E8F0]'
+      } rounded-lg p-gutter-xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] transition-all duration-150 ease-out flex flex-col gap-gutter-lg ${className}`}
     >
       {children}
     </section>
@@ -48,36 +48,32 @@ export function ClinicalCardHeader({
     <header className="flex items-start justify-between gap-gutter-sm">
       <div className="flex items-start gap-gutter-sm min-w-0">
         <span
-          className={`inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${
-            highlighted
-              ? 'bg-surface text-primary mt-0.5'
-              : 'bg-primary-soft text-primary'
-          }`}
-        >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-            {icon}
-          </span>
-        </span>
-        <div className="min-w-0">
-          <h2
-            id={id}
-            className={`font-headline ${
+            className={`inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${
               highlighted
-                ? 'text-title-sm text-on-primary-soft'
-                : 'text-headline-md text-on-surface'
+                ? 'bg-primary-soft text-primary mt-0.5'
+                : 'bg-primary-soft text-primary'
             }`}
           >
-            {title}
-          </h2>
-          {subtitle && (
-            <p
-              className={`font-body text-body-sm ${
-                highlighted ? 'text-on-surface' : 'text-on-surface-muted'
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              {icon}
+            </span>
+          </span>
+          <div className="min-w-0">
+            <h2
+              id={id}
+              className={`font-headline ${
+                highlighted
+                  ? 'text-title-sm text-[#0369A1]'
+                  : 'text-headline-md text-on-surface'
               }`}
             >
-              {subtitle}
-            </p>
-          )}
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="font-body text-body-sm text-on-surface-muted">
+                {subtitle}
+              </p>
+            )}
         </div>
       </div>
       {rightSlot && <div className="shrink-0">{rightSlot}</div>}
@@ -130,7 +126,7 @@ export function SegmentedToggle<T extends string>({
             onClick={() => onChange(opt.value)}
             className={`${
               size === 'md' ? 'py-2 px-2.5 text-label-md' : 'py-1 px-3 text-label-sm'
-            } rounded-full font-label whitespace-nowrap transition duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+            } rounded-full font-label whitespace-nowrap transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
               active
                 ? 'bg-primary-soft border border-primary text-on-primary-soft'
                 : 'border border-transparent text-on-surface-muted hover:text-on-surface'
@@ -168,7 +164,7 @@ export function ChipButton({
       onClick={onClick}
       className={`${compact ? 'px-2.5 py-1 text-label-sm' : 'px-3.5 py-1.5 text-label-sm'} ${
         mono ? 'font-mono text-mono-sm' : 'font-label'
-      } rounded-full border transition duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary inline-flex items-center gap-1.5 ${
+      } rounded-full border transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary inline-flex items-center gap-1.5 ${
         active
           ? 'bg-primary-soft border-primary text-on-primary-soft font-semibold'
           : `${
@@ -255,9 +251,7 @@ export function ExtraNotesEditor({
       <button
         type="button"
         onClick={handleAdd}
-        className={`self-start inline-flex items-center gap-1 py-1 font-label text-label-md hover:opacity-80 transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm ${
-          highlightedCard ? 'text-on-primary-soft' : 'text-primary'
-        }`}
+        className="self-start inline-flex items-center gap-1 py-1 font-label text-label-md text-primary hover:opacity-80 transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
       >
         <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
           {icon}

@@ -142,7 +142,7 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
           <button
             type="button"
             onClick={addStudent}
-            className="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            className="self-start inline-flex items-center gap-1 py-1 text-primary hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               add
@@ -189,29 +189,46 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
               {t.item2Label} <span className="text-required">*</span>
             </span>
             <div className="flex flex-col gap-gutter-sm">
-              <div className="relative flex items-center">
-                <input
-                  type="number"
-                  min={0}
-                  max={18}
-                  value={data.patientAge}
-                  onChange={(e) => updateField('patientAge', e.target.value)}
-                  placeholder="Age"
-                  aria-label="Patient age in years"
-                  className={`w-full pr-10 pl-3 py-2 rounded-md bg-surface-input border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-150 ${
-                    hasError('patientAge') ? 'border-required' : 'border-border'
-                  }`}
-                />
-                <span className="font-body text-body-sm text-on-surface-muted absolute right-3 pointer-events-none">
-                  yrs
-                </span>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="relative flex items-center">
+                  <input
+                    type="number"
+                    min={0}
+                    max={18}
+                    value={data.patientAge}
+                    onChange={(e) => updateField('patientAge', e.target.value)}
+                    placeholder="Years"
+                    aria-label="Patient age in years"
+                    className={`w-full pr-11 pl-3 py-2 rounded-md bg-surface-input border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:outline-none transition duration-150 ${
+                      hasError('patientAge') ? 'border-required' : 'border-border'
+                    }`}
+                  />
+                  <span className="font-body text-body-sm text-on-surface-muted absolute right-3 pointer-events-none">
+                    yrs
+                  </span>
+                </div>
+                <div className="relative flex items-center">
+                  <input
+                    type="number"
+                    min={0}
+                    max={11}
+                    value={data.patientAgeMonths}
+                    onChange={(e) => updateField('patientAgeMonths', e.target.value)}
+                    placeholder="Months"
+                    aria-label="Patient age in months"
+                    className="w-full pr-16 pl-3 py-2 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:outline-none transition duration-150"
+                  />
+                  <span className="font-body text-body-sm text-on-surface-muted absolute right-3 pointer-events-none">
+                    months
+                  </span>
+                </div>
               </div>
               <input
                 type="date"
                 value={data.patientDob}
                 onChange={(e) => updateField('patientDob', e.target.value)}
                 aria-label="Date of birth"
-                className="w-full px-2.5 py-2 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-150"
+                className="w-full px-2.5 py-2 rounded-md bg-surface-input border border-border font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:outline-none transition duration-150"
               />
             </div>
           </div>
@@ -286,7 +303,7 @@ export function Step1GroupPersonal({ data, onChange, lang, validationErrors = []
                 type="button"
                 aria-pressed={data.infoSource === src}
                 onClick={() => updateField('infoSource', src)}
-                className={`px-3.5 py-1.5 rounded-full border font-label text-label-md transition duration-150 ${
+                className={`px-3.5 py-1.5 rounded-full border font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98] ${
                   data.infoSource === src
                     ? 'bg-primary-soft border-primary text-on-primary-soft'
                     : 'bg-surface-input border-border text-on-surface hover:border-primary/50'

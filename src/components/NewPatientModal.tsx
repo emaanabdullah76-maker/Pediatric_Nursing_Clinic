@@ -18,12 +18,12 @@ export function NewPatientModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4 animate-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-patient-modal-title"
     >
-      <div className="w-full max-w-sm bg-surface rounded-lg border border-border shadow-xl p-6 flex flex-col gap-4">
+      <div className="w-full max-w-sm bg-surface rounded-2xl border border-[#E2E8F0] shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12)] p-6 flex flex-col gap-4 animate-step-enter">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-soft text-primary shrink-0">
             <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
@@ -48,7 +48,7 @@ export function NewPatientModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary transition"
+            className="px-4 py-2 rounded-full bg-surface-input border border-border text-on-surface font-label text-label-sm hover:border-primary transition-all duration-150 ease-out active:scale-[0.98]"
           >
             {lang === 'ku' ? 'پەشیمانبوونەوە' : 'Cancel'}
           </button>
@@ -58,7 +58,7 @@ export function NewPatientModal({
               onConfirmNewPatient();
               onClose();
             }}
-            className="px-4 py-2 rounded-full bg-required text-white font-label text-label-sm hover:opacity-90 transition"
+            className="px-4 py-2 rounded-full bg-required text-white font-label text-label-sm hover:opacity-90 transition-all duration-150 ease-out active:scale-[0.98]"
           >
             {lang === 'ku' ? 'نەخۆشی نوێ' : 'Start New Patient'}
           </button>

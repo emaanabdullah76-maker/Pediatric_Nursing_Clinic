@@ -92,7 +92,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
               key={label}
               type="button"
               onClick={() => toggleMilestone(activeGroup, label)}
-              className={`w-full text-left p-2 rounded-sm border flex flex-col gap-1 transition duration-150 ${
+              className={`w-full text-left p-2 rounded-sm border flex flex-col gap-1 transition-all duration-150 ease-out active:scale-[0.98] ${
                 isAchieved
                   ? 'bg-primary-soft border-primary/40'
                   : 'bg-surface border-required/40'
@@ -158,7 +158,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
                         type="button"
                         aria-pressed={active}
                         onClick={() => updateDomain(domain.key, { status: st })}
-                        className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition duration-150 ${
+                        className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                           active
                             ? 'bg-primary-soft border-primary text-on-primary-soft'
                             : 'bg-surface border-border text-on-surface hover:border-primary/50'
@@ -203,7 +203,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setAgeGroup(tab.key)}
-                className={`px-2.5 py-1 rounded-full border font-mono text-mono-sm transition duration-150 ${
+                className={`px-2.5 py-1 rounded-full border font-mono text-mono-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                   selected
                     ? 'bg-primary-soft border-primary text-on-primary-soft'
                     : 'bg-surface-input border-border text-on-surface hover:border-primary/50'
@@ -250,7 +250,7 @@ export function Step6Developmental({ data, onChange, lang }: StepProps) {
                 updatedAt: new Date().toISOString(),
               }))
             }
-            className="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition duration-150"
+            className="self-start inline-flex items-center gap-1 py-0.5 text-primary hover:opacity-80 font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98]"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               add

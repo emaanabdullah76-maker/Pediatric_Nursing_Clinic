@@ -234,7 +234,7 @@ export function Step7FamilySocial({ data, onChange, lang }: StepProps) {
                   type="button"
                   aria-pressed={data.familyIncome === opt.val}
                   onClick={() => updateField('familyIncome', opt.val)}
-                  className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition duration-150 ${
+                  className={`py-1.5 px-1 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                     data.familyIncome === opt.val
                       ? 'bg-primary-soft border-primary text-on-primary-soft'
                       : 'bg-surface-input border-border text-on-surface hover:border-primary/50'

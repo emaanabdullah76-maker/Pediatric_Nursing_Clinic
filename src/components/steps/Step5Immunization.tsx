@@ -93,7 +93,7 @@ export function Step5Immunization({ data, onChange, lang }: StepProps) {
                 type="button"
                 aria-pressed={data.iraqiScheduleAdherence === val}
                 onClick={() => updateField('iraqiScheduleAdherence', val)}
-                className={`py-2 rounded-full border font-label text-label-md transition duration-150 ${
+                className={`py-2 rounded-full border font-label text-label-md transition-all duration-150 ease-out active:scale-[0.98] ${
                   data.iraqiScheduleAdherence === val
                     ? 'bg-primary-soft border-primary text-on-primary-soft'
                     : 'bg-surface-input border-border text-on-surface hover:border-primary/50'
@@ -188,7 +188,7 @@ export function Step5Immunization({ data, onChange, lang }: StepProps) {
                       type="button"
                       aria-pressed={checked}
                       onClick={() => toggleVaccine(vax.id)}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full border font-label text-label-sm transition duration-150 ${
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full border font-label text-label-sm transition-all duration-150 ease-out active:scale-[0.98] ${
                         checked
                           ? 'bg-primary-soft border-primary text-on-primary-soft'
                           : 'bg-surface-input border-border text-on-surface hover:border-primary/50'
